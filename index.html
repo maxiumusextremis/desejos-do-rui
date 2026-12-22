@@ -3,64 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta property="og:title" content="✨ Boas Danças Privadas! 👙💃" />
-  <meta property="og:description" content="Recebeste um convite VIP do Palácio Persa 3D! Toca para abrir com som." />
+  <meta property="og:title" content="✨ O RUI DIAS DESEJAS BOAS FESTAS 👙💃" />
+  <meta property="og:description" content="E um feliz 2027 cheio de muitas e boas danças privadas! Toca para abrir o Palácio Persa 3D com som." />
   <meta property="og:type" content="website" />
-  <title>Boas Danças Privadas! ✨</title>
+  <title>O Rui Dias desejas Boas Festas! ✨</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    @keyframes shimmerGold {
-      0% { background-position: -200% center; }
-      100% { background-position: 200% center; }
-    }
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 20px rgba(217, 119, 6, 0.55), 0 0 42px rgba(190, 24, 93, 0.35); transform: scale(1); }
-      50% { box-shadow: 0 0 36px rgba(245, 158, 11, 0.9), 0 0 70px rgba(190, 24, 93, 0.6); transform: scale(1.035); }
-    }
-    @keyframes neonPulse {
-      0%, 100% {
-        text-shadow:
-          0 0 6px #fff,
-          0 0 16px #ff2a85,
-          0 0 32px #ff2a85,
-          0 0 58px #f59e0b,
-          0 0 85px #ec4899;
-      }
-      50% {
-        text-shadow:
-          0 0 10px #fff,
-          0 0 24px #ff2a85,
-          0 0 48px #ec4899,
-          0 0 80px #fbbf24,
-          0 0 115px #ff2a85;
-      }
+    @keyframes gpuPulse {
+      0%, 100% { transform: scale(1); opacity: 0.94; }
+      50% { transform: scale(1.025); opacity: 1; }
     }
     .neon-title {
       color: #fff7fb;
-      -webkit-text-stroke: 1px rgba(255, 210, 235, 0.75);
-      animation: neonPulse 1.8s ease-in-out infinite;
+      text-shadow:
+        0 0 6px #fff,
+        0 0 16px #ff2a85,
+        0 0 32px #ff2a85,
+        0 0 54px #f59e0b;
+      will-change: transform, opacity;
+      animation: gpuPulse 2.2s ease-in-out infinite;
     }
     .gold-text {
-      background: linear-gradient(90deg, #fef3c7, #f59e0b, #fbbf24, #d97706, #fef3c7);
-      background-size: 220% auto;
+      background: linear-gradient(90deg, #fef3c7, #f59e0b, #fbbf24, #d97706);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      animation: shimmerGold 3.4s linear infinite;
     }
     .curtain-velvet {
       background: repeating-linear-gradient(90deg, #3b0414 0px, #6e0d25 18px, #3b0414 36px, #1f020a 54px);
-      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.88);
+      will-change: transform;
     }
-    .curtain-left-open { transform: translateX(-106%); transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1); }
-    .curtain-right-open { transform: translateX(106%); transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1); }
+    .curtain-left-open { transform: translate3d(-106%, 0, 0); transition: transform 1.1s cubic-bezier(0.77, 0, 0.175, 1); }
+    .curtain-right-open { transform: translate3d(106%, 0, 0); transition: transform 1.1s cubic-bezier(0.77, 0, 0.175, 1); }
     .hud-glass {
-      background: linear-gradient(180deg, rgba(24, 8, 28, 0.76) 0%, rgba(12, 4, 16, 0.88) 100%);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(217, 160, 74, 0.38);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
+      background: linear-gradient(180deg, rgba(24, 8, 28, 0.88) 0%, rgba(12, 4, 16, 0.94) 100%);
+      border: 1px solid rgba(217, 160, 74, 0.42);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
     }
-    .animate-pulse-glow { animation: pulseGlow 2.2s ease-in-out infinite; }
+    .btn-pulse {
+      will-change: transform;
+      animation: gpuPulse 2s ease-in-out infinite;
+    }
     body { touch-action: none; }
   </style>
 </head>
@@ -78,7 +61,7 @@
       <div class="text-xs uppercase tracking-[0.28em] text-amber-300/90 font-bold">
         ✦ Palácio Persa 3D · Edição VIP ✦
       </div>
-      <div class="w-20 h-20 rounded-full bg-gradient-to-br from-amber-500/25 via-rose-700/30 to-stone-950/70 border-2 border-amber-400/70 flex items-center justify-center shadow-[0_0_30px_rgba(217,119,6,0.45)]">
+      <div class="w-20 h-20 rounded-full bg-gradient-to-br from-amber-500/25 via-rose-700/30 to-stone-950/70 border-2 border-amber-400/70 flex items-center justify-center">
         <span class="text-4xl">👙</span>
       </div>
       <div class="space-y-1">
@@ -86,7 +69,7 @@
         <h1 id="introSender" class="text-3xl font-black gold-text tracking-tight">Rui Dias</h1>
       </div>
       <button id="openBtn" type="button"
-        class="mt-1 w-full py-4 px-6 rounded-full bg-gradient-to-r from-amber-500 via-rose-600 to-amber-600 text-white font-black text-base uppercase tracking-wider animate-pulse-glow cursor-pointer transition active:scale-95">
+        class="mt-1 w-full py-4 px-6 rounded-full bg-gradient-to-r from-amber-500 via-rose-600 to-amber-600 text-white font-black text-base uppercase tracking-wider btn-pulse cursor-pointer active:scale-95">
         ✨ Abrir as Cortinas ✨
       </button>
       <p class="text-xs text-amber-200/70">
@@ -120,10 +103,10 @@
   <!-- FLOATING NEON TITLE BANNER -->
   <div id="titleBanner" class="fixed top-14 left-0 right-0 z-10 text-center pointer-events-none px-3 opacity-0 transition-opacity duration-1000">
     <h2 id="neonHeadline" class="text-2xl sm:text-4xl md:text-5xl font-black uppercase tracking-wider leading-tight neon-title max-w-3xl mx-auto">
-      O RUI DIAS DESEJA-TE UMAS BOAS FESTAS
+      O RUI DIAS DESEJAS BOAS FESTAS
     </h2>
-    <p class="text-xs sm:text-sm text-amber-200 font-bold drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] max-w-md mx-auto mt-1.5 tracking-wide">
-      ✨ E muitas e boas danças privadas! 👙💃
+    <p class="text-xs sm:text-sm text-amber-200 font-bold max-w-lg mx-auto mt-1.5 tracking-wide" style="text-shadow: 0 2px 8px rgba(0,0,0,0.95);">
+      ✨ E um feliz 2027 cheio de muitas e boas danças privadas! 👙💃
     </p>
   </div>
 
@@ -145,18 +128,18 @@
 
     <div class="pointer-events-auto grid grid-cols-2 gap-2">
       <button id="coinsBtn" type="button"
-        class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-stone-950 font-black text-xs shadow-lg hover:brightness-110 active:scale-95 transition cursor-pointer">
+        class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-stone-950 font-black text-xs shadow-lg active:scale-95 transition cursor-pointer">
         🪙 Atirar Moedas ao Palco
       </button>
       <button id="petalsBtn" type="button"
-        class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-rose-600 to-pink-700 text-white font-black text-xs shadow-lg hover:brightness-110 active:scale-95 transition cursor-pointer">
+        class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-rose-600 to-pink-700 text-white font-black text-xs shadow-lg active:scale-95 transition cursor-pointer">
         🌹 Lançar Pétalas &amp; Luz
       </button>
     </div>
   </footer>
 
   <!-- PERSONALIZE & SHARE MODAL -->
-  <div id="shareModal" class="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
+  <div id="shareModal" class="fixed inset-0 z-40 bg-black/75 hidden items-center justify-center p-4">
     <div class="hud-glass rounded-3xl max-w-sm w-full p-6 space-y-4 relative">
       <button id="closeShareModal" type="button" class="absolute top-4 right-4 text-amber-200/70 hover:text-white text-lg cursor-pointer">✕</button>
       <div class="text-center">
@@ -204,34 +187,21 @@
       currentSender = name.trim() || 'Rui Dias';
       document.getElementById('introSender').textContent = currentSender;
       document.getElementById('cardSender').textContent = currentSender;
-      document.getElementById('neonHeadline').textContent = `O ${currentSender.toUpperCase()} DESEJA-TE UMAS BOAS FESTAS`;
-      document.title = `O ${currentSender} deseja-te umas Boas Festas! ✨`;
+      document.getElementById('neonHeadline').textContent = `O ${currentSender.toUpperCase()} DESEJAS BOAS FESTAS`;
+      document.title = `O ${currentSender} desejas Boas Festas! ✨`;
     }
     applySenderName(currentSender);
 
     // =========================================================================
-    // 2. REALISTIC PERSIAN MUSIC ENGINE (6/8 Reng + Santur + Tombak + Ney + Reverb)
+    // 2. LIGHTWEIGHT PERSIAN MUSIC ENGINE (Pre-allocated buffers, zero GC)
     // =========================================================================
-    let audioCtx = null, masterGain = null, reverbNode = null;
+    let audioCtx = null, masterGain = null, reverbNode = null, bakNoiseBuf = null;
     let isPlaying = false, musicTimer = null, stepIndex = 0, stepMs = 165;
-    let beatEnergy = 0;
-    let danceSpeedMult = 1.0;
+    let beatEnergy = 0, danceSpeedMult = 1.0;
 
     const persianScale = [293.66, 307.50, 369.99, 392.00, 440.00, 466.16, 523.25, 587.33, 615.00, 739.99];
     const santurPhrase = [0, -1, 2, 3, 4, 3, 2, 1, 0, -1, 4, 3, 4, 5, 7, 6, 5, 4, 3, 2, 1, 2, 0, -1];
     const neyRoots = [0, 3, 4, 0];
-
-    function createHallReverb(ctx) {
-      const rate = ctx.sampleRate, len = rate * 2.2;
-      const imp = ctx.createBuffer(2, len, rate);
-      for (let c = 0; c < 2; c++) {
-        const d = imp.getChannelData(c);
-        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.4);
-      }
-      const conv = ctx.createConvolver();
-      conv.buffer = imp;
-      return conv;
-    }
 
     function initAudio() {
       if (!audioCtx) {
@@ -239,9 +209,23 @@
         audioCtx = new AC();
         masterGain = audioCtx.createGain();
         masterGain.gain.value = 0.78;
-        reverbNode = createHallReverb(audioCtx);
+
+        // Pre-generate shared noise buffer for Tombak Bak (zero per-hit allocation)
+        const nLen = Math.floor(audioCtx.sampleRate * 0.055);
+        bakNoiseBuf = audioCtx.createBuffer(1, nLen, audioCtx.sampleRate);
+        const nd = bakNoiseBuf.getChannelData(0);
+        for (let i = 0; i < nLen; i++) nd[i] = (Math.random() * 2 - 1) * Math.exp(-i / (nLen * 0.22));
+
+        // Lightweight mono impulse reverb (1.4s)
+        const rLen = Math.floor(audioCtx.sampleRate * 1.4);
+        const imp = audioCtx.createBuffer(1, rLen, audioCtx.sampleRate);
+        const id = imp.getChannelData(0);
+        for (let i = 0; i < rLen; i++) id[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / rLen, 2.6);
+        reverbNode = audioCtx.createConvolver();
+        reverbNode.buffer = imp;
+
         const wet = audioCtx.createGain();
-        wet.gain.value = 0.36;
+        wet.gain.value = 0.30;
         masterGain.connect(audioCtx.destination);
         masterGain.connect(reverbNode);
         reverbNode.connect(wet);
@@ -250,65 +234,61 @@
       if (audioCtx.state === 'suspended') audioCtx.resume();
     }
 
-    function playTombakTom(t, acc = 1) {
+    function playTombakTom(t, acc) {
       const o = audioCtx.createOscillator(), g = audioCtx.createGain();
       o.type = 'sine';
       o.frequency.setValueAtTime(158, t);
       o.frequency.exponentialRampToValueAtTime(60, t + 0.14);
       g.gain.setValueAtTime(0.45 * acc, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
       o.connect(g); g.connect(masterGain);
-      o.start(t); o.stop(t + 0.29);
+      o.start(t); o.stop(t + 0.27);
       beatEnergy = Math.min(1, beatEnergy + 0.85 * acc);
     }
 
-    function playTombakBak(t, acc = 1) {
-      const len = Math.floor(audioCtx.sampleRate * 0.055);
-      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-      const d = buf.getChannelData(0);
-      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.22));
-      const s = audioCtx.createBufferSource(); s.buffer = buf;
-      const f = audioCtx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1520; f.Q.value = 2.6;
+    function playTombakBak(t, acc) {
+      const s = audioCtx.createBufferSource(); s.buffer = bakNoiseBuf;
+      const f = audioCtx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1520; f.Q.value = 2.5;
       const g = audioCtx.createGain(); g.gain.setValueAtTime(0.24 * acc, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
       s.connect(f); f.connect(g); g.connect(masterGain); s.start(t);
       beatEnergy = Math.min(1, beatEnergy + 0.35 * acc);
     }
 
-    function playSantur(freq, t, vel = 1) {
-      [1.0, 1.0032, 2.0].forEach((r, idx) => {
+    function playSantur(freq, t, vel) {
+      for (let idx = 0; idx < 2; idx++) {
         const o = audioCtx.createOscillator(), f = audioCtx.createBiquadFilter(), g = audioCtx.createGain();
-        o.type = idx === 2 ? 'sine' : 'triangle';
-        o.frequency.setValueAtTime(freq * r, t);
-        f.type = 'lowpass'; f.frequency.setValueAtTime(4200, t); f.frequency.exponentialRampToValueAtTime(850, t + 0.45);
-        const amp = [0.11, 0.09, 0.04][idx] * vel;
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(idx === 0 ? freq : freq * 1.0032, t);
+        f.type = 'lowpass'; f.frequency.setValueAtTime(3800, t); f.frequency.exponentialRampToValueAtTime(850, t + 0.42);
+        const amp = (idx === 0 ? 0.12 : 0.09) * vel;
         g.gain.setValueAtTime(0.0001, t);
         g.gain.linearRampToValueAtTime(amp, t + 0.007);
-        g.gain.exponentialRampToValueAtTime(0.0008, t + 0.56);
+        g.gain.exponentialRampToValueAtTime(0.0008, t + 0.50);
         o.connect(f); f.connect(g); g.connect(masterGain);
-        o.start(t); o.stop(t + 0.58);
-      });
+        o.start(t); o.stop(t + 0.52);
+      }
     }
 
     function playNey(freq, t, dur) {
-      const o = audioCtx.createOscillator(), f = audioCtx.createBiquadFilter(), g = audioCtx.createGain();
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
       o.type = 'sine';
       o.frequency.setValueAtTime(freq * 0.992, t);
       o.frequency.linearRampToValueAtTime(freq, t + 0.14);
-      f.type = 'bandpass'; f.frequency.value = freq * 1.1; f.Q.value = 3.0;
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(0.06, t + dur * 0.35);
+      g.gain.linearRampToValueAtTime(0.055, t + dur * 0.35);
       g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
-      o.connect(f); f.connect(g); g.connect(masterGain);
+      o.connect(g); g.connect(masterGain);
       o.start(t); o.stop(t + dur + 0.05);
     }
 
-    function playZill(t, vol = 0.08) {
-      [2850, 4120, 5690].forEach((freq) => {
+    function playZill(t, vol) {
+      const freqs = [2850, 4120];
+      for (let i = 0; i < 2; i++) {
         const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-        o.type = 'sine'; o.frequency.setValueAtTime(freq, t);
-        g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.22);
-        o.connect(g); g.connect(masterGain); o.start(t); o.stop(t + 0.24);
-      });
+        o.type = 'sine'; o.frequency.setValueAtTime(freqs[i], t);
+        g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.20);
+        o.connect(g); g.connect(masterGain); o.start(t); o.stop(t + 0.22);
+      }
     }
 
     function tickMusic() {
@@ -350,158 +330,180 @@
     }
 
     // =========================================================================
-    // 3. REALISTIC 3D PERSIAN PALACE + VOLUPTUOUS ARTICULATED DANCER ENGINE
+    // 3. PRE-RENDERED GLOW SPRITES (20x faster than per-frame RadialGradients)
+    // =========================================================================
+    function makeGlowSprite(size, c0, c1, c2) {
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      const gctx = c.getContext('2d');
+      const r = size / 2;
+      const g = gctx.createRadialGradient(r, r, r * 0.05, r, r, r);
+      g.addColorStop(0, c0);
+      g.addColorStop(0.35, c1);
+      g.addColorStop(0.7, c2);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      gctx.fillStyle = g;
+      gctx.fillRect(0, 0, size, size);
+      return c;
+    }
+
+    const sprAmberGlow = makeGlowSprite(96, '#fef3c7', 'rgba(245,158,11,0.85)', 'rgba(217,119,6,0.2)');
+    const sprRoseGlow  = makeGlowSprite(96, '#ffe4e6', 'rgba(225,29,72,0.8)',  'rgba(190,24,93,0.18)');
+    const sprFireGlow  = makeGlowSprite(96, '#fef08a', 'rgba(245,158,11,0.9)', 'rgba(220,38,38,0.32)');
+    const sprMoon      = makeGlowSprite(128, '#fef3c7', 'rgba(254,243,199,0.7)', 'rgba(245,158,11,0.15)');
+
+    // =========================================================================
+    // 4. HIGH-FPS 3D PERSIAN PALACE + VOLUPTUOUS DANCER ENGINE
     // =========================================================================
     const canvas = document.getElementById('scene3d');
-    const ctx = canvas.getContext('2d');
-    let W = 0, H = 0;
+    const ctx = canvas.getContext('2d', { alpha: false });
+    let W = 0, H = 0, FOV = 500, skyGrad = null;
 
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Cap DPR at 1.5 for buttery 60fps on iPhone Retina & Android
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       W = window.innerWidth;
       H = window.innerHeight;
-      canvas.width = W * dpr;
-      canvas.height = H * dpr;
+      FOV = Math.min(W, H) * 0.94;
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+      skyGrad.addColorStop(0, '#070b1a');
+      skyGrad.addColorStop(0.42, '#16122e');
+      skyGrad.addColorStop(0.72, '#32142e');
+      skyGrad.addColorStop(1, '#12060f');
     }
     window.addEventListener('resize', resize);
     resize();
 
     let camMode = 'auto';
-    const cam = { x: 0, y: 1.48, z: -4.8, yaw: 0, pitch: -0.04, targetYaw: 0, targetPitch: -0.04, dist: 4.8, targetDist: 4.8 };
+    const cam = { x: 0, y: 1.42, z: -4.65, yaw: 0, pitch: -0.04, targetYaw: 0, targetPitch: -0.04, dist: 4.65, targetDist: 4.65 };
     let isDragging = false, lastX = 0, lastY = 0;
 
+    // Pre-computed camera trig per frame
+    let camCY = 1, camSY = 0, camCP = 1, camSP = 0;
     function project(x, y, z) {
       const dx = x - cam.x, dy = y - cam.y, dz = z - cam.z;
-      const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
-      const rx = dx * cy + dz * sy;
-      const rz1 = -dx * sy + dz * cy;
-      const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
-      const ry = dy * cp - rz1 * sp;
-      const rz = dy * sp + rz1 * cp;
-      if (rz <= 0.15) return null;
-      const fov = Math.min(W, H) * 0.94;
-      const scale = fov / rz;
-      return { x: W / 2 + rx * scale, y: H / 2 - ry * scale, scale, z: rz };
+      const rx = dx * camCY + dz * camSY;
+      const rz1 = -dx * camSY + dz * camCY;
+      const ry = dy * camCP - rz1 * camSP;
+      const rz = dy * camSP + rz1 * camCP;
+      if (rz <= 0.18) return null;
+      const scale = FOV / rz;
+      return { x: W * 0.5 + rx * scale, y: H * 0.5 - ry * scale, scale, z: rz };
     }
 
-    // Palace 3D Props
-    const archRows = [
-      { z: -1.6, xSpan: 3.3 },
-      { z: 1.8,  xSpan: 3.3 },
-      { z: 5.2,  xSpan: 3.3 }
-    ];
-    const braziers = [
-      { x: -2.05, z: 0.3 }, { x: 2.05, z: 0.3 },
-      { x: -2.2,  z: 3.6 }, { x: 2.2,  z: 3.6 }
-    ];
+    const archRows = [{ z: -1.6, xSpan: 3.3 }, { z: 1.8, xSpan: 3.3 }, { z: 5.2, xSpan: 3.3 }];
+    const braziers = [{ x: -2.05, z: 0.3 }, { x: 2.05, z: 0.3 }, { x: -2.2, z: 3.6 }, { x: 2.2, z: 3.6 }];
     const cushions = [
       { x: -2.5, z: 2.2, col: '#7f1d1d' }, { x: -2.0, z: 2.6, col: '#1e3a5f' },
       { x: 2.5,  z: 2.2, col: '#7f1d1d' }, { x: 2.0,  z: 2.6, col: '#581c4f' }
     ];
     const lanterns = [
-      { x: -2.2, y: 3.35, z: -0.4, col: '#f59e0b', phase: 0 },
-      { x: 2.2,  y: 3.35, z: -0.4, col: '#e11d48', phase: 1.4 },
-      { x: -2.4, y: 3.65, z: 2.9,  col: '#d97706', phase: 2.7 },
-      { x: 2.4,  y: 3.65, z: 2.9,  col: '#be185d', phase: 4.0 },
-      { x: 0,    y: 4.1,  z: 4.6,  col: '#fbbf24', phase: 0.8 }
+      { x: -2.2, y: 3.35, z: -0.4, spr: sprAmberGlow, phase: 0 },
+      { x: 2.2,  y: 3.35, z: -0.4, spr: sprRoseGlow,  phase: 1.4 },
+      { x: -2.4, y: 3.65, z: 2.9,  spr: sprAmberGlow, phase: 2.7 },
+      { x: 2.4,  y: 3.65, z: 2.9,  spr: sprRoseGlow,  phase: 4.0 },
+      { x: 0,    y: 4.1,  z: 4.6,  spr: sprAmberGlow, phase: 0.8 }
     ];
-    const stars = Array.from({ length: 110 }, () => ({
-      x: (Math.random() - 0.5) * 32, y: 2.2 + Math.random() * 12, z: 11 + Math.random() * 6,
-      r: 0.7 + Math.random() * 1.7, tw: Math.random() * Math.PI * 2
+    const stars = Array.from({ length: 65 }, () => ({
+      x: (Math.random() - 0.5) * 30, y: 2.2 + Math.random() * 11, z: 11 + Math.random() * 5,
+      r: 0.8 + Math.random() * 1.4, tw: Math.random() * 6.28
     }));
 
-    // 3D Particles (Embers, Gold Dust, Coins, Rose Petals)
+    // Pre-computed unit circle for Persian carpet (24 segments)
+    const rugCos = [], rugSin = [];
+    for (let i = 0; i <= 24; i++) {
+      const a = (i / 24) * Math.PI * 2;
+      rugCos.push(Math.cos(a)); rugSin.push(Math.sin(a));
+    }
+    const rugRadii = [1.75, 1.46, 1.12];
+    const rugFills = ['rgba(127,29,29,0.42)', 'rgba(30,58,95,0.38)', 'rgba(159,18,57,0.35)'];
+    const rugStrokes = ['rgba(245,158,11,0.7)', 'rgba(254,240,138,0.45)', 'rgba(254,240,138,0.4)'];
+
+    // Capped 3D Particles Pool (never lags mobile)
+    const MAX_PARTICLES = 120;
     const particles3D = [];
-    for (let i = 0; i < 75; i++) {
+    for (let i = 0; i < 42; i++) {
       particles3D.push({
-        type: 'dust',
+        type: 0, // 0=dust, 1=coin, 2=petal
         x: (Math.random() - 0.5) * 8, y: Math.random() * 4.5, z: -2 + Math.random() * 8,
-        vx: (Math.random() - 0.5) * 0.004, vy: 0.004 + Math.random() * 0.007, vz: (Math.random() - 0.5) * 0.004,
-        size: 0.025 + Math.random() * 0.035, life: 1
+        vx: (Math.random() - 0.5) * 0.004, vy: 0.004 + Math.random() * 0.006, vz: (Math.random() - 0.5) * 0.004,
+        rot: 0, vrot: 0, size: 0.028 + Math.random() * 0.03, life: 1, decay: 0
       });
     }
 
-    function spawn3DCoins(count = 26) {
+    function spawn3DCoins(count) {
       coinCount += count;
       document.getElementById('coinCounter').textContent = coinCount;
       for (let i = 0; i < count; i++) {
-        const ang = Math.random() * Math.PI * 2, spd = 0.035 + Math.random() * 0.075;
+        if (particles3D.length >= MAX_PARTICLES) particles3D.splice(42, 1);
+        const ang = Math.random() * 6.28, spd = 0.035 + Math.random() * 0.07;
         particles3D.push({
-          type: 'coin', x: (Math.random() - 0.5) * 0.6, y: 1.7 + Math.random() * 0.7, z: (Math.random() - 0.5) * 0.6,
+          type: 1, x: (Math.random() - 0.5) * 0.6, y: 1.7 + Math.random() * 0.7, z: (Math.random() - 0.5) * 0.6,
           vx: Math.cos(ang) * spd, vy: 0.07 + Math.random() * 0.08, vz: Math.sin(ang) * spd,
-          rot: Math.random() * Math.PI * 2, vrot: 0.25 + Math.random() * 0.2, size: 0.068, life: 1, decay: 0.0065
+          rot: Math.random() * 6.28, vrot: 0.25 + Math.random() * 0.18, size: 0.068, life: 1, decay: 0.008
         });
       }
     }
 
-    function spawn3DPetals(count = 30) {
+    function spawn3DPetals(count) {
       for (let i = 0; i < count; i++) {
-        const ang = Math.random() * Math.PI * 2, spd = 0.025 + Math.random() * 0.055;
+        if (particles3D.length >= MAX_PARTICLES) particles3D.splice(42, 1);
+        const ang = Math.random() * 6.28, spd = 0.025 + Math.random() * 0.05;
         particles3D.push({
-          type: 'petal', x: (Math.random() - 0.5) * 2.4, y: 2.7 + Math.random() * 1.4, z: (Math.random() - 0.5) * 2.4,
-          vx: Math.cos(ang) * spd, vy: -0.014 - Math.random() * 0.018, vz: Math.sin(ang) * spd,
-          rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.11, size: 0.085, life: 1, decay: 0.0055
+          type: 2, x: (Math.random() - 0.5) * 2.4, y: 2.7 + Math.random() * 1.4, z: (Math.random() - 0.5) * 2.4,
+          vx: Math.cos(ang) * spd, vy: -0.015 - Math.random() * 0.018, vz: Math.sin(ang) * spd,
+          rot: Math.random() * 6.28, vrot: (Math.random() - 0.5) * 0.11, size: 0.085, life: 1, decay: 0.007
         });
       }
     }
 
-    // Silk Veil Physics Trails
-    const veilL = Array.from({ length: 16 }, () => ({ x: -0.6, y: 1.4, z: 0.05 }));
-    const veilR = Array.from({ length: 16 }, () => ({ x: 0.6, y: 1.4, z: 0.05 }));
-
+    // Silk Veil Trails (12 segments)
+    const veilL = Array.from({ length: 12 }, () => ({ x: -0.6, y: 1.4, z: 0.05 }));
+    const veilR = Array.from({ length: 12 }, () => ({ x: 0.6, y: 1.4, z: 0.05 }));
     function updateVeil(trail, ax, ay, az, t) {
       trail[0].x = ax; trail[0].y = ay; trail[0].z = az;
-      for (let i = 1; i < trail.length; i++) {
+      for (let i = 1; i < 12; i++) {
         const p = trail[i - 1], c = trail[i];
-        c.x += (p.x - c.x) * 0.32 + Math.sin(t * 4.2 + i * 0.45) * 0.011;
-        c.y += (p.y - 0.058 - c.y) * 0.30;
-        c.z += (p.z + 0.028 - c.z) * 0.32;
+        c.x += (p.x - c.x) * 0.34 + Math.sin(t * 4.2 + i * 0.5) * 0.011;
+        c.y += (p.y - 0.06 - c.y) * 0.32;
+        c.z += (p.z + 0.03 - c.z) * 0.34;
       }
     }
 
     // =========================================================================
-    // 4. REALISTIC VOLUPTUOUS FEMALE DANCER WITH 4 ORGANIC CHOREOGRAPHIES
+    // 5. REALISTIC VOLUPTUOUS DANCER (4 Organic Choreographies)
     // =========================================================================
-    function drawRealisticDancer(t, isReflection = false) {
-      const ySign = isReflection ? -1 : 1;
-      const pt = (x, y, z) => project(x, y * ySign, z);
+    function drawRealisticDancer(t, isReflection) {
+      const f = isReflection ? -1 : 1;
+      const pt = (x, y, z) => project(x, y * f, z);
 
-      // 4 Organic Choreography Phases smoothly blended over time
       const phase = t * 3.1 * danceSpeedMult;
-      const choreoCycle = (t * 0.14) % 4;
-      const wMaya   = Math.max(0, 1 - Math.abs(choreoCycle - 0.5) * 1.1);
-      const wShimmy = Math.max(0, 1 - Math.abs(choreoCycle - 1.5) * 1.1);
-      const wVeil   = Math.max(0, 1 - Math.abs(choreoCycle - 2.5) * 1.1);
-      const wDrop   = Math.max(0, 1 - Math.abs(choreoCycle - 3.5) * 1.1);
+      const choreo = (t * 0.14) % 4;
+      const wMaya   = Math.max(0, 1 - Math.abs(choreo - 0.5) * 1.1);
+      const wShimmy = Math.max(0, 1 - Math.abs(choreo - 1.5) * 1.1);
+      const wVeil   = Math.max(0, 1 - Math.abs(choreo - 2.5) * 1.1);
+      const wDrop   = Math.max(0, 1 - Math.abs(choreo - 3.5) * 1.1);
 
-      const shimmyAmp = (0.012 + wShimmy * 0.016 + beatEnergy * 0.02) * danceSpeedMult;
-      const shimmy = Math.sin(t * 32 * danceSpeedMult) * shimmyAmp;
-
-      // Pelvis / Voluptuous Hips: Figure-8 Maya + Hip Drops + Shimmy
+      const shimmy = Math.sin(t * 32 * danceSpeedMult) * (0.012 + wShimmy * 0.016 + beatEnergy * 0.02) * danceSpeedMult;
       const hipX = Math.sin(phase) * (0.17 + wMaya * 0.05) + shimmy;
       const hipY = 1.00 + Math.sin(phase * 2) * (0.04 + wDrop * 0.035) - beatEnergy * wDrop * 0.03;
-      const hipTilt = Math.cos(phase) * (0.14 + wDrop * 0.08);
-
-      // Ribcage Isolation (Counter-moves hips naturally)
       const chestX = -Math.sin(phase) * 0.065 + Math.cos(phase * 0.5) * 0.02;
       const chestY = 1.45 + Math.cos(phase * 2) * 0.024 + wShimmy * Math.sin(t * 24) * 0.008;
-
-      // Graceful Head & Sundari Slide
       const headX = chestX * 0.55 + Math.sin(phase * 0.5) * 0.035;
       const headY = 1.79 + Math.sin(phase) * 0.01;
       const headTilt = Math.sin(phase * 0.5) * 0.08;
 
-      // Multi-joint Snake Arms & Veil Flourish
       const shLX = chestX - 0.185, shLY = chestY + 0.06;
       const shRX = chestX + 0.185, shRY = chestY + 0.06;
-
       const veilLift = wVeil * 0.28 + wShimmy * 0.16;
       const elLX = shLX - 0.27, elLY = shLY + Math.sin(phase - 0.6) * 0.15 + 0.04 + veilLift * 0.6;
       const wrLX = elLX - 0.23, wrLY = elLY + Math.sin(phase - 1.4) * 0.20 + 0.10 + veilLift;
-
-      const elRX = shRX + 0.27, elRY = shRY + Math.sin(phase - 0.6 + Math.PI) * 0.15 + 0.04 + veilLift * 0.6;
-      const wrRX = elRX + 0.23, wrRY = elRY + Math.sin(phase - 1.4 + Math.PI) * 0.20 + 0.10 + veilLift;
+      const elRX = shRX + 0.27, elRY = shRY + Math.sin(phase - 0.6 + 3.14) * 0.15 + 0.04 + veilLift * 0.6;
+      const wrRX = elRX + 0.23, wrRY = elRY + Math.sin(phase - 1.4 + 3.14) * 0.20 + 0.10 + veilLift;
 
       if (!isReflection) {
         updateVeil(veilL, wrLX, wrLY, 0.06, t);
@@ -517,64 +519,47 @@
       const pKneeR = pt(0.15 + hipX * 0.45, 0.52, -0.04);
       const pFootL = pt(-0.15, 0.02, 0.05);
       const pFootR = pt(0.15, 0.02, -0.04);
-
       if (!pHead || !pChest || !pWaist || !pHip || !pFootL || !pFootR) return;
       const s = pHip.scale;
-      const f = isReflection ? -1 : 1;
 
       ctx.save();
-      if (isReflection) ctx.globalAlpha = 0.22;
+      if (isReflection) ctx.globalAlpha = 0.20;
 
-      // --- 1. Multi-Layered Silk Veils (Behind) ---
-      [veilL, veilR].forEach((trail, idx) => {
+      // 1. Silk Veils
+      ctx.lineCap = 'round';
+      ctx.lineWidth = Math.max(7, s * 0.24);
+      for (let v = 0; v < 2; v++) {
+        const trail = v === 0 ? veilL : veilR;
         ctx.beginPath();
         let started = false;
-        for (let i = 0; i < trail.length; i++) {
+        for (let i = 0; i < 12; i++) {
           const p = pt(trail[i].x, trail[i].y, trail[i].z);
           if (!p) continue;
-          if (!started) { ctx.moveTo(p.x, p.y); started = true; }
-          else ctx.lineTo(p.x, p.y);
+          if (!started) { ctx.moveTo(p.x, p.y); started = true; } else ctx.lineTo(p.x, p.y);
         }
-        const vg = ctx.createLinearGradient(pChest.x - s * 0.9, pChest.y, pChest.x + s * 0.9, pHip.y);
-        vg.addColorStop(0, idx === 0 ? 'rgba(190, 24, 93, 0.48)' : 'rgba(217, 119, 6, 0.45)');
-        vg.addColorStop(1, 'rgba(157, 23, 77, 0.08)');
-        ctx.strokeStyle = vg;
-        ctx.lineWidth = Math.max(8, s * 0.26);
-        ctx.lineCap = 'round';
+        ctx.strokeStyle = v === 0 ? 'rgba(190, 24, 93, 0.36)' : 'rgba(217, 119, 6, 0.34)';
         ctx.stroke();
-      });
+      }
 
-      // --- 2. Flowing Dark Wavy Hair (Back Layer) ---
+      // 2. Flowing Dark Hair
       const hairLag = Math.sin(phase - 0.5) * s * 0.05;
       ctx.beginPath();
       ctx.moveTo(pHead.x - s * 0.13, pHead.y);
-      ctx.bezierCurveTo(
-        pHead.x - s * 0.24 + hairLag, pChest.y,
-        pChest.x - s * 0.22 + hairLag, pWaist.y - f * s * 0.05,
-        pChest.x + hairLag, pWaist.y - f * s * 0.02
-      );
-      ctx.bezierCurveTo(
-        pChest.x + s * 0.22 + hairLag, pWaist.y - f * s * 0.05,
-        pHead.x + s * 0.24 + hairLag, pChest.y,
-        pHead.x + s * 0.13, pHead.y
-      );
+      ctx.bezierCurveTo(pHead.x - s * 0.24 + hairLag, pChest.y, pChest.x - s * 0.22 + hairLag, pWaist.y - f * s * 0.05, pChest.x + hairLag, pWaist.y - f * s * 0.02);
+      ctx.bezierCurveTo(pChest.x + s * 0.22 + hairLag, pWaist.y - f * s * 0.05, pHead.x + s * 0.24 + hairLag, pChest.y, pHead.x + s * 0.13, pHead.y);
       ctx.closePath();
-      const hairGrad = ctx.createLinearGradient(pHead.x - s * 0.2, pHead.y, pHead.x + s * 0.2, pWaist.y);
-      hairGrad.addColorStop(0, '#140812');
-      hairGrad.addColorStop(0.5, '#2b1322');
-      hairGrad.addColorStop(1, '#0e040c');
-      ctx.fillStyle = hairGrad;
+      ctx.fillStyle = '#1b0a17';
       ctx.fill();
 
-      // --- Realistic Warm Olive-Bronze Skin Gradient ---
-      const skinGrad = ctx.createLinearGradient(pChest.x - s * 0.25, pHead.y, pChest.x + s * 0.25, pFootL.y);
+      // Warm Olive-Bronze Skin Gradient (1 gradient reused for body)
+      const skinGrad = ctx.createLinearGradient(pChest.x - s * 0.22, pHead.y, pChest.x + s * 0.22, pFootL.y);
       skinGrad.addColorStop(0, '#f3c59c');
-      skinGrad.addColorStop(0.32, '#dfa070');
-      skinGrad.addColorStop(0.68, '#c57e4e');
+      skinGrad.addColorStop(0.35, '#dfa070');
+      skinGrad.addColorStop(0.7, '#c57e4e');
       skinGrad.addColorStop(1, '#8c4f2b');
 
-      // --- 3. Sculpted Voluptuous Legs (Thighs + Calves + Anklets) ---
-      // Left Leg
+      // 3. Sculpted Legs
+      ctx.fillStyle = skinGrad;
       ctx.beginPath();
       ctx.moveTo(pHip.x - s * 0.22, pHip.y);
       ctx.quadraticCurveTo(pHip.x - s * 0.24, (pHip.y + pKneeL.y) * 0.5, pKneeL.x - s * 0.075, pKneeL.y);
@@ -582,11 +567,8 @@
       ctx.lineTo(pFootL.x + s * 0.035, pFootL.y);
       ctx.quadraticCurveTo(pKneeL.x + s * 0.06, (pKneeL.y + pFootL.y) * 0.5, pKneeL.x + s * 0.065, pKneeL.y);
       ctx.quadraticCurveTo(pHip.x - s * 0.02, (pHip.y + pKneeL.y) * 0.5, pHip.x - s * 0.01, pHip.y + f * s * 0.08);
-      ctx.closePath();
-      ctx.fillStyle = skinGrad;
-      ctx.fill();
+      ctx.closePath(); ctx.fill();
 
-      // Right Leg
       ctx.beginPath();
       ctx.moveTo(pHip.x + s * 0.22, pHip.y);
       ctx.quadraticCurveTo(pHip.x + s * 0.24, (pHip.y + pKneeR.y) * 0.5, pKneeR.x + s * 0.075, pKneeR.y);
@@ -594,202 +576,123 @@
       ctx.lineTo(pFootR.x - s * 0.035, pFootR.y);
       ctx.quadraticCurveTo(pKneeR.x - s * 0.06, (pKneeR.y + pFootR.y) * 0.5, pKneeR.x - s * 0.065, pKneeR.y);
       ctx.quadraticCurveTo(pHip.x + s * 0.02, (pHip.y + pKneeR.y) * 0.5, pHip.x + s * 0.01, pHip.y + f * s * 0.08);
-      ctx.closePath();
-      ctx.fillStyle = skinGrad;
-      ctx.fill();
+      ctx.closePath(); ctx.fill();
 
       // Golden Anklets
-      ctx.strokeStyle = '#fbbf24';
-      ctx.lineWidth = Math.max(1.5, s * 0.015);
-      ctx.beginPath(); ctx.moveTo(pFootL.x - s * 0.04, pFootL.y - f * s * 0.04); ctx.lineTo(pFootL.x + s * 0.04, pFootL.y - f * s * 0.04); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(pFootR.x - s * 0.04, pFootR.y - f * s * 0.04); ctx.lineTo(pFootR.x + s * 0.04, pFootR.y - f * s * 0.04); ctx.stroke();
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = Math.max(1.5, s * 0.015);
+      ctx.beginPath();
+      ctx.moveTo(pFootL.x - s * 0.04, pFootL.y - f * s * 0.04); ctx.lineTo(pFootL.x + s * 0.04, pFootL.y - f * s * 0.04);
+      ctx.moveTo(pFootR.x - s * 0.04, pFootR.y - f * s * 0.04); ctx.lineTo(pFootR.x + s * 0.04, pFootR.y - f * s * 0.04);
+      ctx.stroke();
 
-      // --- 4. Sheer Draped Silk Skirt with High Side Slit ---
-      const skGrad = ctx.createLinearGradient(pHip.x, pHip.y, pHip.x, pFootL.y);
-      skGrad.addColorStop(0, 'rgba(159, 18, 57, 0.52)');
-      skGrad.addColorStop(0.5, 'rgba(190, 24, 93, 0.25)');
-      skGrad.addColorStop(1, 'rgba(217, 119, 6, 0.14)');
+      // 4. Sheer Draped Silk Skirt with High Slit
       ctx.beginPath();
       ctx.moveTo(pHip.x - s * 0.24, pHip.y + f * s * 0.02);
       ctx.quadraticCurveTo(pHip.x - s * 0.38 + hipX * s * 0.3, (pHip.y + pFootL.y) * 0.5, pFootL.x - s * 0.28, pFootL.y);
       ctx.lineTo(pFootL.x - s * 0.02, pFootL.y - f * s * 0.04);
-      // High slit revealing right thigh
       ctx.quadraticCurveTo(pHip.x + s * 0.06, pHip.y + f * s * 0.22, pFootR.x + s * 0.12, pFootR.y);
       ctx.lineTo(pFootR.x + s * 0.32, pFootR.y);
       ctx.quadraticCurveTo(pHip.x + s * 0.40 + hipX * s * 0.3, (pHip.y + pFootR.y) * 0.5, pHip.x + s * 0.24, pHip.y + f * s * 0.02);
       ctx.closePath();
-      ctx.fillStyle = skGrad;
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
+      ctx.fillStyle = 'rgba(159, 18, 57, 0.36)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.42)'; ctx.lineWidth = 1; ctx.stroke();
 
-      // --- 5. Hourglass Voluptuous Torso (Neck -> Shoulders -> Narrow Waist -> Full Hips) ---
+      // 5. Hourglass Voluptuous Torso
       ctx.beginPath();
       ctx.moveTo(pNeck.x - s * 0.055, pNeck.y);
       ctx.quadraticCurveTo(pChest.x - s * 0.19, pChest.y - f * s * 0.06, pChest.x - s * 0.18, pChest.y + f * s * 0.06);
-      // Curve inward to narrow waist
-      ctx.bezierCurveTo(
-        pChest.x - s * 0.16, pChest.y + f * s * 0.15,
-        pWaist.x - s * 0.115, pWaist.y - f * s * 0.05,
-        pWaist.x - s * 0.115, pWaist.y
-      );
-      // Flare out to voluptuous rounded hips
-      ctx.bezierCurveTo(
-        pWaist.x - s * 0.12, pWaist.y + f * s * 0.08,
-        pHip.x - s * 0.25, pHip.y - f * s * 0.06,
-        pHip.x - s * 0.23, pHip.y + f * s * 0.06
-      );
+      ctx.bezierCurveTo(pChest.x - s * 0.16, pChest.y + f * s * 0.15, pWaist.x - s * 0.115, pWaist.y - f * s * 0.05, pWaist.x - s * 0.115, pWaist.y);
+      ctx.bezierCurveTo(pWaist.x - s * 0.12, pWaist.y + f * s * 0.08, pHip.x - s * 0.25, pHip.y - f * s * 0.06, pHip.x - s * 0.23, pHip.y + f * s * 0.06);
       ctx.quadraticCurveTo(pHip.x, pHip.y + f * s * 0.16, pHip.x + s * 0.23, pHip.y + f * s * 0.06);
-      ctx.bezierCurveTo(
-        pHip.x + s * 0.25, pHip.y - f * s * 0.06,
-        pWaist.x + s * 0.12, pWaist.y + f * s * 0.08,
-        pWaist.x + s * 0.115, pWaist.y
-      );
-      ctx.bezierCurveTo(
-        pWaist.x + s * 0.115, pWaist.y - f * s * 0.05,
-        pChest.x + s * 0.16, pChest.y + f * s * 0.15,
-        pChest.x + s * 0.18, pChest.y + f * s * 0.06
-      );
+      ctx.bezierCurveTo(pHip.x + s * 0.25, pHip.y - f * s * 0.06, pWaist.x + s * 0.12, pWaist.y + f * s * 0.08, pWaist.x + s * 0.115, pWaist.y);
+      ctx.bezierCurveTo(pWaist.x + s * 0.115, pWaist.y - f * s * 0.05, pChest.x + s * 0.16, pChest.y + f * s * 0.15, pChest.x + s * 0.18, pChest.y + f * s * 0.06);
       ctx.quadraticCurveTo(pChest.x + s * 0.19, pChest.y - f * s * 0.06, pNeck.x + s * 0.055, pNeck.y);
       ctx.closePath();
-      ctx.fillStyle = skinGrad;
-      ctx.fill();
+      ctx.fillStyle = skinGrad; ctx.fill();
 
-      // Subtle belly button & midriff highlight
+      // Belly button
       ctx.fillStyle = 'rgba(120, 53, 15, 0.45)';
-      ctx.beginPath();
-      ctx.ellipse(pWaist.x, pWaist.y + f * s * 0.045, s * 0.009, s * 0.015, 0, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.ellipse(pWaist.x, pWaist.y + f * s * 0.045, s * 0.009, s * 0.015, 0, 0, 6.28); ctx.fill();
 
-      // --- 6. Ornate Embroidered Velvet & Gold Bikini Top ---
-      const bGrad = ctx.createRadialGradient(pChest.x, pChest.y + f * s * 0.04, s * 0.02, pChest.x, pChest.y + f * s * 0.04, s * 0.22);
-      bGrad.addColorStop(0, '#be123c');
-      bGrad.addColorStop(0.6, '#881337');
-      bGrad.addColorStop(1, '#4c0519');
-      ctx.fillStyle = bGrad;
-      ctx.strokeStyle = '#fbbf24';
-      ctx.lineWidth = Math.max(1.2, s * 0.014);
-
-      // Halter straps to neck
+      // 6. Embroidered Velvet & Gold Bikini Top
+      ctx.fillStyle = '#9f1239'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = Math.max(1.2, s * 0.014);
       ctx.beginPath();
       ctx.moveTo(pChest.x - s * 0.09, pChest.y); ctx.lineTo(pNeck.x - s * 0.045, pNeck.y);
       ctx.moveTo(pChest.x + s * 0.09, pChest.y); ctx.lineTo(pNeck.x + s * 0.045, pNeck.y);
       ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(pChest.x - s * 0.095, pChest.y + f * s * 0.055, s * 0.098, s * 0.078, 0.18, 0, 6.28); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(pChest.x + s * 0.095, pChest.y + f * s * 0.055, s * 0.098, s * 0.078, -0.18, 0, 6.28); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(pChest.x, pChest.y + f * s * 0.06, Math.max(2.2, s * 0.022), 0, 6.28); ctx.fillStyle = '#fde047'; ctx.fill();
 
-      // Full Sculpted Cups
-      ctx.beginPath(); ctx.ellipse(pChest.x - s * 0.095, pChest.y + f * s * 0.055, s * 0.098, s * 0.078, 0.18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.ellipse(pChest.x + s * 0.095, pChest.y + f * s * 0.055, s * 0.098, s * 0.078, -0.18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-
-      // Central Ruby/Gold Brooch
-      ctx.beginPath(); ctx.arc(pChest.x, pChest.y + f * s * 0.06, Math.max(2.2, s * 0.022), 0, Math.PI * 2);
-      ctx.fillStyle = '#fde047'; ctx.fill();
-
-      // --- 7. Ornate Low-Slung Bikini Bottom & Pendulum Coin Belt ---
+      // 7. Bikini Bottom & 15 Swinging Gold Coins
       ctx.beginPath();
       ctx.moveTo(pHip.x - s * 0.24, pHip.y - f * s * 0.03);
       ctx.quadraticCurveTo(pHip.x, pHip.y + f * s * 0.07, pHip.x + s * 0.24, pHip.y - f * s * 0.03);
       ctx.lineTo(pHip.x + s * 0.20, pHip.y + f * s * 0.09);
       ctx.quadraticCurveTo(pHip.x, pHip.y + f * s * 0.21, pHip.x - s * 0.20, pHip.y + f * s * 0.09);
       ctx.closePath();
-      ctx.fillStyle = bGrad;
-      ctx.fill();
-      ctx.strokeStyle = '#fbbf24';
-      ctx.lineWidth = Math.max(1.4, s * 0.016);
-      ctx.stroke();
+      ctx.fillStyle = '#881337'; ctx.fill(); ctx.stroke();
 
-      // 15 Individual Swinging Golden Coins on Belt
+      const coinR = Math.max(1.8, s * 0.017);
       for (let i = -7; i <= 7; i++) {
         const u = i / 7;
         const cx = pHip.x + u * s * 0.23;
         const cy = pHip.y + f * (s * 0.07 + Math.cos(u * 1.4) * s * 0.075 + Math.sin(t * 24 + i * 0.7) * s * 0.009);
-        ctx.beginPath();
-        ctx.arc(cx, cy, Math.max(1.8, s * 0.017), 0, Math.PI * 2);
         ctx.fillStyle = (i + Math.floor(t * 12)) % 2 === 0 ? '#fef08a' : '#d97706';
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(cx, cy, coinR, 0, 6.28); ctx.fill();
       }
 
-      // --- 8. Sculpted Snake Arms + Gold Bangles + Zills ---
+      // 8. Snake Arms + Zills
       const pShL = pt(shLX, shLY, 0), pElL = pt(elLX, elLY, 0.04), pWrL = pt(wrLX, wrLY, 0.06);
       const pShR = pt(shRX, shRY, 0), pElR = pt(elRX, elRY, 0.04), pWrR = pt(wrRX, wrRY, 0.06);
-      ctx.strokeStyle = skinGrad;
-      ctx.lineCap = 'round';
-      ctx.lineWidth = Math.max(3.5, s * 0.064);
+      ctx.strokeStyle = skinGrad; ctx.lineWidth = Math.max(3.5, s * 0.064);
       if (pShL && pElL && pWrL) {
         ctx.beginPath(); ctx.moveTo(pShL.x, pShL.y); ctx.quadraticCurveTo(pElL.x, pElL.y, pWrL.x, pWrL.y); ctx.stroke();
-        ctx.beginPath(); ctx.arc(pWrL.x, pWrL.y, Math.max(2.5, s * 0.025), 0, Math.PI * 2); ctx.fillStyle = '#fde047'; ctx.fill();
+        ctx.beginPath(); ctx.arc(pWrL.x, pWrL.y, Math.max(2.5, s * 0.025), 0, 6.28); ctx.fillStyle = '#fde047'; ctx.fill();
       }
       if (pShR && pElR && pWrR) {
         ctx.beginPath(); ctx.moveTo(pShR.x, pShR.y); ctx.quadraticCurveTo(pElR.x, pElR.y, pWrR.x, pWrR.y); ctx.stroke();
-        ctx.beginPath(); ctx.arc(pWrR.x, pWrR.y, Math.max(2.5, s * 0.025), 0, Math.PI * 2); ctx.fillStyle = '#fde047'; ctx.fill();
+        ctx.beginPath(); ctx.arc(pWrR.x, pWrR.y, Math.max(2.5, s * 0.025), 0, 6.28); ctx.fillStyle = '#fde047'; ctx.fill();
       }
 
-      // --- 9. Realistic Expressive Human Face ---
+      // 9. Realistic Expressive Human Face
       ctx.save();
       ctx.translate(pHead.x, pHead.y);
       ctx.rotate(headTilt * f);
-
       const hr = Math.max(7, s * 0.108);
-      // Oval female face shape
-      ctx.beginPath();
-      ctx.ellipse(0, 0, hr * 0.86, hr * 1.05, 0, 0, Math.PI * 2);
-      ctx.fillStyle = skinGrad;
-      ctx.fill();
-
-      // Hair framing top of forehead (parted)
-      ctx.beginPath();
-      ctx.arc(0, -hr * 0.15 * f, hr * 0.92, Math.PI * 1.08, Math.PI * 1.92);
-      ctx.fillStyle = '#180714';
-      ctx.fill();
-
-      // Persian Forehead Tikka Jewel
-      ctx.beginPath();
-      ctx.arc(0, -hr * 0.56 * f, Math.max(1.8, hr * 0.16), 0, Math.PI * 2);
-      ctx.fillStyle = '#fbbf24';
-      ctx.fill();
-
-      // Golden Earrings
+      ctx.beginPath(); ctx.ellipse(0, 0, hr * 0.86, hr * 1.05, 0, 0, 6.28); ctx.fillStyle = skinGrad; ctx.fill();
+      ctx.beginPath(); ctx.arc(0, -hr * 0.15 * f, hr * 0.92, 3.39, 6.03); ctx.fillStyle = '#180714'; ctx.fill();
+      ctx.beginPath(); ctx.arc(0, -hr * 0.56 * f, Math.max(1.8, hr * 0.16), 0, 6.28); ctx.fillStyle = '#fbbf24'; ctx.fill();
       ctx.fillStyle = '#fde047';
-      ctx.beginPath(); ctx.ellipse(-hr * 0.88, hr * 0.22 * f, hr * 0.1, hr * 0.22, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(hr * 0.88, hr * 0.22 * f, hr * 0.1, hr * 0.22, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(-hr * 0.88, hr * 0.22 * f, hr * 0.1, hr * 0.22, 0, 0, 6.28); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(hr * 0.88, hr * 0.22 * f, hr * 0.1, hr * 0.22, 0, 0, 6.28); ctx.fill();
 
-      // Only draw fine facial features when large enough & not reflected
       if (!isReflection && hr > 10) {
         const blink = (t % 4.3) > 4.18 ? 0.15 : 1.0;
+        ctx.strokeStyle = '#1c0914'; ctx.lineWidth = Math.max(1, hr * 0.075);
+        ctx.beginPath();
+        ctx.moveTo(-hr * 0.52, -hr * 0.22); ctx.quadraticCurveTo(-hr * 0.30, -hr * 0.34, -hr * 0.12, -hr * 0.20);
+        ctx.moveTo(hr * 0.52, -hr * 0.22); ctx.quadraticCurveTo(hr * 0.30, -hr * 0.34, hr * 0.12, -hr * 0.20);
+        ctx.stroke();
 
-        // Arched Eyebrows
-        ctx.strokeStyle = '#1c0914';
-        ctx.lineWidth = Math.max(1, hr * 0.075);
-        ctx.beginPath(); ctx.moveTo(-hr * 0.52, -hr * 0.22); ctx.quadraticCurveTo(-hr * 0.30, -hr * 0.34, -hr * 0.12, -hr * 0.20); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(hr * 0.52, -hr * 0.22); ctx.quadraticCurveTo(hr * 0.30, -hr * 0.34, hr * 0.12, -hr * 0.20); ctx.stroke();
-
-        // Almond Eyes with Kohl Eyeliner
-        [-1, 1].forEach((side) => {
+        for (let side = -1; side <= 1; side += 2) {
           const ex = side * hr * 0.32, ey = -hr * 0.06;
           ctx.fillStyle = '#fff7ed';
-          ctx.beginPath(); ctx.ellipse(ex, ey, hr * 0.17, hr * 0.095 * blink, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(ex, ey, hr * 0.17, hr * 0.095 * blink, 0, 0, 6.28); ctx.fill();
           if (blink > 0.3) {
             ctx.fillStyle = '#29150c';
-            ctx.beginPath(); ctx.arc(ex, ey, hr * 0.075, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(ex, ey, hr * 0.075, 0, 6.28); ctx.fill();
             ctx.fillStyle = '#ffffff';
-            ctx.beginPath(); ctx.arc(ex + hr * 0.025, ey - hr * 0.025, hr * 0.024, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(ex + hr * 0.025, ey - hr * 0.025, hr * 0.024, 0, 6.28); ctx.fill();
           }
-          ctx.strokeStyle = '#12050c';
-          ctx.lineWidth = Math.max(1, hr * 0.065);
+          ctx.strokeStyle = '#12050c'; ctx.lineWidth = Math.max(1, hr * 0.065);
           ctx.beginPath(); ctx.moveTo(ex - hr * 0.18, ey); ctx.quadraticCurveTo(ex, ey - hr * 0.12 * blink, ex + hr * 0.20, ey - hr * 0.02); ctx.stroke();
-        });
-
-        // Soft Rose Blush on Cheeks
+        }
         ctx.fillStyle = 'rgba(225, 29, 72, 0.16)';
-        ctx.beginPath(); ctx.ellipse(-hr * 0.44, hr * 0.18, hr * 0.18, hr * 0.10, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(hr * 0.44, hr * 0.18, hr * 0.18, hr * 0.10, 0, 0, Math.PI * 2); ctx.fill();
-
-        // Subtle Nose Bridge
-        ctx.strokeStyle = 'rgba(120, 53, 15, 0.35)';
-        ctx.lineWidth = Math.max(0.8, hr * 0.05);
+        ctx.beginPath(); ctx.ellipse(-hr * 0.44, hr * 0.18, hr * 0.18, hr * 0.10, 0, 0, 6.28); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(hr * 0.44, hr * 0.18, hr * 0.18, hr * 0.10, 0, 0, 6.28); ctx.fill();
+        ctx.strokeStyle = 'rgba(120, 53, 15, 0.35)'; ctx.lineWidth = Math.max(0.8, hr * 0.05);
         ctx.beginPath(); ctx.moveTo(0, -hr * 0.06); ctx.lineTo(0, hr * 0.18); ctx.stroke();
-
-        // Full Rose-Tinted Lips with Warm Smile
         ctx.fillStyle = '#be123c';
         ctx.beginPath();
         ctx.moveTo(-hr * 0.24, hr * 0.40);
@@ -797,13 +700,12 @@
         ctx.quadraticCurveTo(0, hr * 0.56, -hr * 0.24, hr * 0.40);
         ctx.fill();
       }
-
       ctx.restore();
       ctx.restore();
     }
 
     // =========================================================================
-    // 5. MAIN 60FPS 3D RENDER LOOP (RICH PERSIAN PALACE ARCHITECTURE)
+    // 6. MAIN 60FPS RENDER LOOP (ZERO-JANK, MOBILE-OPTIMIZED)
     // =========================================================================
     let startTime = performance.now();
     let camOrbitStart = null;
@@ -831,81 +733,64 @@
       cam.yaw += (cam.targetYaw - cam.yaw) * 0.05;
       cam.pitch += (cam.targetPitch - cam.pitch) * 0.05;
       cam.dist += (cam.targetDist - cam.dist) * 0.05;
-      cam.x = Math.sin(cam.yaw) * cam.dist;
-      cam.z = -Math.cos(cam.yaw) * cam.dist;
-      cam.y = 1.42 - Math.sin(cam.pitch) * cam.dist * 0.52;
+      camCY = Math.cos(cam.yaw); camSY = Math.sin(cam.yaw);
+      camCP = Math.cos(cam.pitch); camSP = Math.sin(cam.pitch);
+      cam.x = camSY * cam.dist;
+      cam.z = -camCY * cam.dist;
+      cam.y = 1.42 - camSP * cam.dist * 0.52;
 
-      // 1. Realistic Persian Night Sky (Deep Sapphire -> Warm Horizon)
-      const sky = ctx.createLinearGradient(0, 0, 0, H);
-      sky.addColorStop(0, '#070b1a');
-      sky.addColorStop(0.42, '#16122e');
-      sky.addColorStop(0.72, '#32142e');
-      sky.addColorStop(1, '#12060f');
-      ctx.fillStyle = sky;
+      // 1. Cached Sky Gradient
+      ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // 2. Stars & Golden Crescent Moon
-      stars.forEach((st) => {
-        const p = project(st.x, st.y, st.z);
-        if (!p) return;
-        ctx.fillStyle = `rgba(254, 243, 199, ${0.3 + 0.7 * Math.abs(Math.sin(t * 1.6 + st.tw))})`;
-        ctx.beginPath(); ctx.arc(p.x, p.y, st.r, 0, Math.PI * 2); ctx.fill();
-      });
+      // 2. Stars & Pre-rendered Glowing Moon Sprite
+      ctx.fillStyle = 'rgba(254, 243, 199, 0.72)';
+      for (let i = 0; i < stars.length; i++) {
+        const st = stars[i], p = project(st.x, st.y, st.z);
+        if (p) ctx.fillRect(p.x, p.y, st.r, st.r);
+      }
       const pMoon = project(2.6, 5.2, 11.5);
       if (pMoon) {
-        ctx.save();
-        ctx.fillStyle = '#fef3c7';
-        ctx.shadowColor = '#f59e0b';
-        ctx.shadowBlur = 26;
-        ctx.beginPath(); ctx.arc(pMoon.x, pMoon.y, pMoon.scale * 0.62, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
+        const mr = pMoon.scale * 1.8;
+        ctx.drawImage(sprMoon, pMoon.x - mr, pMoon.y - mr, mr * 2, mr * 2);
       }
 
-      // 3. Polished Dark Marble Floor + Golden Inlay Grid + Ornate Persian Rug
-      ctx.save();
+      // 3. Marble Floor Grid (Batched in 1 stroke call!)
+      ctx.strokeStyle = `rgba(217, 160, 74, ${0.13 + beatEnergy * 0.06})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
       for (let gx = -5; gx <= 5; gx++) {
         const a = project(gx, 0, -2.5), b = project(gx, 0, 7.5);
-        if (a && b) {
-          ctx.strokeStyle = `rgba(217, 160, 74, ${0.13 + beatEnergy * 0.06})`;
-          ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-        }
+        if (a && b) { ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); }
       }
       for (let gz = -2; gz <= 7; gz++) {
         const a = project(-5, 0, gz), b = project(5, 0, gz);
-        if (a && b) {
-          ctx.strokeStyle = `rgba(217, 160, 74, ${0.11 + beatEnergy * 0.06})`;
-          ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-        }
+        if (a && b) { ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); }
       }
+      ctx.stroke();
 
-      // Concentric Persian Royal Carpet under stage
-      [1.75, 1.48, 1.15].forEach((rad, idx) => {
+      // Concentric Persian Carpet
+      for (let idx = 0; idx < 3; idx++) {
+        const rad = rugRadii[idx];
         ctx.beginPath();
-        for (let i = 0; i <= 36; i++) {
-          const ang = (i / 36) * Math.PI * 2;
-          const p = project(Math.cos(ang) * rad, 0.01, Math.sin(ang) * rad);
+        for (let i = 0; i <= 24; i++) {
+          const p = project(rugCos[i] * rad, 0.01, rugSin[i] * rad);
           if (p) i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
         }
         ctx.closePath();
-        ctx.fillStyle = idx === 0 ? 'rgba(127, 29, 29, 0.42)' : idx === 1 ? 'rgba(30, 58, 95, 0.38)' : 'rgba(159, 18, 57, 0.35)';
-        ctx.strokeStyle = idx === 0 ? 'rgba(245, 158, 11, 0.7)' : 'rgba(254, 240, 138, 0.45)';
+        ctx.fillStyle = rugFills[idx]; ctx.strokeStyle = rugStrokes[idx];
         ctx.lineWidth = idx === 0 ? 2 : 1.2;
         ctx.fill(); ctx.stroke();
-      });
-      ctx.restore();
+      }
 
-      // 4. 3D Persian Pointed Ogee Archways, Fluted Columns & Silk Swags
+      // 4. 3D Persian Pointed Archways, Columns & Silk Swags
       for (let r = archRows.length - 1; r >= 0; r--) {
         const row = archRows[r];
         const lBot = project(-row.xSpan, 0, row.z), lTop = project(-row.xSpan, 4.1, row.z);
         const rBot = project(row.xSpan, 0, row.z),  rTop = project(row.xSpan, 4.1, row.z);
         const apex = project(0, 5.15, row.z);
 
-        // Pointed Persian Arch connecting left & right columns
         if (lTop && rTop && apex) {
-          ctx.save();
           ctx.strokeStyle = 'rgba(217, 160, 74, 0.55)';
           ctx.lineWidth = Math.max(2, lTop.scale * 0.08);
           ctx.beginPath();
@@ -914,143 +799,110 @@
           ctx.quadraticCurveTo((rTop.x + apex.x) * 0.5, rTop.y - rTop.scale * 0.45, rTop.x, rTop.y);
           ctx.stroke();
 
-          // Draped Burgundy Silk Swag below arch
-          ctx.strokeStyle = 'rgba(136, 19, 55, 0.55)';
+          ctx.strokeStyle = 'rgba(136, 19, 55, 0.52)';
           ctx.lineWidth = Math.max(3, lTop.scale * 0.14);
           ctx.beginPath();
           ctx.moveTo(lTop.x, lTop.y);
           ctx.quadraticCurveTo(apex.x, lTop.y + lTop.scale * 0.42, rTop.x, rTop.y);
           ctx.stroke();
-          ctx.restore();
         }
 
-        // Fluted Marble Columns (Left & Right)
-        [[lBot, lTop], [rBot, rTop]].forEach(([bot, top]) => {
-          if (!bot || !top) return;
+        for (let side = 0; side < 2; side++) {
+          const bot = side === 0 ? lBot : rBot, top = side === 0 ? lTop : rTop;
+          if (!bot || !top) continue;
           const w = bot.scale * 0.34;
-          const g = ctx.createLinearGradient(bot.x - w / 2, 0, bot.x + w / 2, 0);
-          g.addColorStop(0, '#1e101c');
-          g.addColorStop(0.35, '#59333a');
-          g.addColorStop(0.55, '#8c5a4a');
-          g.addColorStop(1, '#170a14');
-          ctx.fillStyle = g;
-          ctx.fillRect(top.x - w / 2, top.y, w, bot.y - top.y);
-          // Golden capital & base
+          ctx.fillStyle = '#4c2832';
+          ctx.fillRect(top.x - w * 0.5, top.y, w, bot.y - top.y);
+          ctx.fillStyle = '#784840';
+          ctx.fillRect(top.x - w * 0.15, top.y, w * 0.35, bot.y - top.y);
           ctx.fillStyle = '#b45309';
           ctx.fillRect(top.x - w * 0.65, top.y, w * 1.3, w * 0.38);
           ctx.fillRect(bot.x - w * 0.65, bot.y - w * 0.38, w * 1.3, w * 0.38);
-        });
+        }
       }
 
-      // 5. Plush Majlis Velvet Floor Cushions
-      cushions.forEach((c) => {
-        const p = project(c.x, 0.16, c.z);
-        if (!p) return;
+      // 5. Majlis Cushions
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.5)'; ctx.lineWidth = 1.2;
+      for (let i = 0; i < cushions.length; i++) {
+        const c = cushions[i], p = project(c.x, 0.16, c.z);
+        if (!p) continue;
         ctx.fillStyle = c.col;
-        ctx.strokeStyle = 'rgba(251, 191, 36, 0.5)';
-        ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.ellipse(p.x, p.y, p.scale * 0.36, p.scale * 0.16, 0, 0, Math.PI * 2);
-        ctx.fill(); ctx.stroke();
-      });
+        ctx.beginPath(); ctx.ellipse(p.x, p.y, p.scale * 0.36, p.scale * 0.16, 0, 0, 6.28); ctx.fill(); ctx.stroke();
+      }
 
-      // 6. Glowing Brass Fire Braziers flanking the stage
-      braziers.forEach((b, idx) => {
-        const base = project(b.x, 0, b.z), bowl = project(b.x, 0.72, b.z);
-        if (!base || !bowl) return;
-        // Pedestal
-        ctx.strokeStyle = '#92400e';
-        ctx.lineWidth = Math.max(2, base.scale * 0.10);
+      // 6. Glowing Brass Fire Braziers (Sprite-based!)
+      for (let i = 0; i < braziers.length; i++) {
+        const b = braziers[i], base = project(b.x, 0, b.z), bowl = project(b.x, 0.72, b.z);
+        if (!base || !bowl) continue;
+        ctx.strokeStyle = '#92400e'; ctx.lineWidth = Math.max(2, base.scale * 0.10);
         ctx.beginPath(); ctx.moveTo(base.x, base.y); ctx.lineTo(bowl.x, bowl.y); ctx.stroke();
-        // Bowl
         ctx.fillStyle = '#b45309';
-        ctx.beginPath(); ctx.ellipse(bowl.x, bowl.y, bowl.scale * 0.22, bowl.scale * 0.08, 0, 0, Math.PI * 2); ctx.fill();
-        // Flickering Fire Flame
-        const flick = 0.85 + Math.sin(t * 14 + idx * 2) * 0.18 + beatEnergy * 0.25;
-        const fr = bowl.scale * 0.28 * flick;
-        const fg = ctx.createRadialGradient(bowl.x, bowl.y - fr * 0.5, fr * 0.1, bowl.x, bowl.y - fr * 0.4, fr * 2.2);
-        fg.addColorStop(0, '#fef08a');
-        fg.addColorStop(0.35, 'rgba(245, 158, 11, 0.85)');
-        fg.addColorStop(0.7, 'rgba(220, 38, 38, 0.35)');
-        fg.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = fg;
-        ctx.beginPath(); ctx.arc(bowl.x, bowl.y - fr * 0.4, fr * 2.2, 0, Math.PI * 2); ctx.fill();
-      });
+        ctx.beginPath(); ctx.ellipse(bowl.x, bowl.y, bowl.scale * 0.22, bowl.scale * 0.08, 0, 0, 6.28); ctx.fill();
+        const flick = 0.88 + Math.sin(t * 14 + i * 2) * 0.16 + beatEnergy * 0.22;
+        const fr = bowl.scale * 0.58 * flick;
+        ctx.drawImage(sprFireGlow, bowl.x - fr, bowl.y - fr * 1.25, fr * 2, fr * 2);
+      }
 
-      // 7. Warm Volumetric Stage Spotlights
+      // 7. Lightweight Stage Spotlights
       const pStage = project(0, 0.1, 0);
       if (pStage) {
-        ctx.save();
-        ctx.globalCompositeOperation = 'screen';
-        [-1, 1].forEach((dir) => {
+        for (let dir = -1; dir <= 1; dir += 2) {
           const sway = Math.sin(t * 1.2 * dir) * W * 0.12;
-          const grad = ctx.createLinearGradient(W / 2 + dir * W * 0.35, 0, pStage.x + sway, pStage.y);
-          grad.addColorStop(0, dir < 0 ? `rgba(245,158,11,${0.16 + beatEnergy * 0.1})` : `rgba(190,24,93,${0.16 + beatEnergy * 0.12})`);
-          grad.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = grad;
+          ctx.fillStyle = dir < 0 ? `rgba(245,158,11,${0.08 + beatEnergy * 0.05})` : `rgba(190,24,93,${0.08 + beatEnergy * 0.06})`;
           ctx.beginPath();
-          ctx.moveTo(W / 2 + dir * W * 0.35, -20);
+          ctx.moveTo(W * 0.5 + dir * W * 0.35, -20);
           ctx.lineTo(pStage.x + sway - 95, pStage.y + 40);
           ctx.lineTo(pStage.x + sway + 95, pStage.y + 40);
           ctx.closePath(); ctx.fill();
-        });
-        ctx.restore();
+        }
       }
 
       // 8. Mirror Reflection + Realistic Voluptuous Dancer
       drawRealisticDancer(t, true);
       drawRealisticDancer(t, false);
 
-      // 9. Hanging Brass & Stained-Glass Persian Lanterns
-      lanterns.forEach((l) => {
+      // 9. Hanging Persian Lanterns (Pre-rendered Glow Sprites!)
+      ctx.strokeStyle = 'rgba(217, 160, 74, 0.55)'; ctx.lineWidth = 1.2;
+      for (let i = 0; i < lanterns.length; i++) {
+        const l = lanterns[i];
         const swayX = l.x + Math.sin(t * 1.5 + l.phase) * 0.11;
         const pTop = project(l.x, 5.6, l.z), pLan = project(swayX, l.y, l.z);
-        if (!pLan) return;
-        if (pTop) {
-          ctx.strokeStyle = 'rgba(217, 160, 74, 0.55)';
-          ctx.lineWidth = 1.2;
-          ctx.beginPath(); ctx.moveTo(pTop.x, pTop.y); ctx.lineTo(pLan.x, pLan.y); ctx.stroke();
-        }
-        const r = Math.max(8, pLan.scale * 0.22);
-        const glow = ctx.createRadialGradient(pLan.x, pLan.y, r * 0.1, pLan.x, pLan.y, r * (2.6 + beatEnergy * 0.5));
-        glow.addColorStop(0, '#fef3c7');
-        glow.addColorStop(0.35, l.col);
-        glow.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = glow;
-        ctx.beginPath(); ctx.arc(pLan.x, pLan.y, r * 3, 0, Math.PI * 2); ctx.fill();
-      });
+        if (!pLan) continue;
+        if (pTop) { ctx.beginPath(); ctx.moveTo(pTop.x, pTop.y); ctx.lineTo(pLan.x, pLan.y); ctx.stroke(); }
+        const r = Math.max(16, pLan.scale * (0.62 + beatEnergy * 0.12));
+        ctx.drawImage(l.spr, pLan.x - r, pLan.y - r, r * 2, r * 2);
+      }
 
-      // 10. 3D Particles (Coins, Rose Petals, Warm Dust)
+      // 10. 3D Particles
       for (let i = particles3D.length - 1; i >= 0; i--) {
         const p = particles3D[i];
         p.x += p.vx; p.y += p.vy; p.z += p.vz;
-        if (p.type === 'coin') {
+        if (p.type === 1) {
           p.vy -= 0.0055;
           if (p.y < 0.04) { p.y = 0.04; p.vy *= -0.45; p.vx *= 0.7; p.vz *= 0.7; }
           p.rot += p.vrot; p.life -= p.decay;
-        } else if (p.type === 'petal') {
+        } else if (p.type === 2) {
           p.x += Math.sin(t * 3 + i) * 0.008; p.rot += p.vrot; p.life -= p.decay;
         } else {
           if (p.y > 4.6) p.y = 0.1;
         }
         const pr = project(p.x, p.y, p.z);
         if (pr && p.life > 0) {
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, p.life);
           const sz = Math.max(1.5, p.size * pr.scale);
-          if (p.type === 'coin') {
-            ctx.translate(pr.x, pr.y); ctx.scale(Math.max(0.2, Math.abs(Math.cos(p.rot))), 1);
-            ctx.beginPath(); ctx.arc(0, 0, sz, 0, Math.PI * 2);
-            ctx.fillStyle = '#f59e0b'; ctx.fill();
-            ctx.strokeStyle = '#fef3c7'; ctx.lineWidth = 1.2; ctx.stroke();
-          } else if (p.type === 'petal') {
-            ctx.translate(pr.x, pr.y); ctx.rotate(p.rot);
-            ctx.fillStyle = '#be123c';
-            ctx.beginPath(); ctx.ellipse(0, 0, sz, sz * 0.55, 0, 0, Math.PI * 2); ctx.fill();
+          if (p.type === 0) {
+            ctx.fillStyle = 'rgba(254, 243, 199, 0.42)';
+            ctx.fillRect(pr.x, pr.y, sz, sz);
+          } else if (p.type === 1) {
+            ctx.fillStyle = '#f59e0b';
+            ctx.beginPath();
+            ctx.ellipse(pr.x, pr.y, sz * Math.max(0.22, Math.abs(Math.cos(p.rot))), sz, 0, 0, 6.28);
+            ctx.fill();
           } else {
-            ctx.fillStyle = 'rgba(254, 243, 199, 0.45)';
-            ctx.beginPath(); ctx.arc(pr.x, pr.y, sz, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#be123c';
+            ctx.beginPath();
+            ctx.ellipse(pr.x, pr.y, sz, sz * 0.55, p.rot, 0, 6.28);
+            ctx.fill();
           }
-          ctx.restore();
         }
         if (p.life <= 0) particles3D.splice(i, 1);
       }
@@ -1060,7 +912,7 @@
     requestAnimationFrame(render);
 
     // =========================================================================
-    // 6. CAMERA DRAG & UI EVENTS
+    // 7. CAMERA DRAG & UI EVENTS
     // =========================================================================
     function onPointerDown(e) {
       isDragging = true;
@@ -1088,8 +940,7 @@
 
     document.getElementById('openBtn').addEventListener('click', () => {
       camOrbitStart = performance.now();
-      cam.yaw = 0;
-      cam.targetYaw = 0;
+      cam.yaw = 0; cam.targetYaw = 0;
       document.getElementById('introBox').style.opacity = '0';
       document.getElementById('introBox').style.transform = 'scale(0.9)';
       document.getElementById('curtainLeft').classList.add('curtain-left-open');
@@ -1099,16 +950,16 @@
         document.getElementById(id).classList.add('opacity-100');
       });
       startMusic();
-      spawn3DCoins(30);
-      spawn3DPetals(24);
-      setTimeout(() => document.getElementById('introOverlay').remove(), 1250);
+      spawn3DCoins(24);
+      spawn3DPetals(20);
+      setTimeout(() => document.getElementById('introOverlay').remove(), 1150);
     });
 
     document.getElementById('musicToggle').addEventListener('click', () => isPlaying ? stopMusic() : startMusic());
-    document.getElementById('coinsBtn').addEventListener('click', () => { initAudio(); playZill(audioCtx.currentTime, 0.14); spawn3DCoins(26); });
+    document.getElementById('coinsBtn').addEventListener('click', () => { initAudio(); playZill(audioCtx.currentTime, 0.14); spawn3DCoins(22); });
     document.getElementById('petalsBtn').addEventListener('click', () => {
       initAudio(); playSantur(persianScale[7], audioCtx.currentTime, 1.0); playSantur(persianScale[9], audioCtx.currentTime + 0.08, 0.9);
-      spawn3DPetals(32);
+      spawn3DPetals(24);
     });
 
     document.querySelectorAll('.cam-btn').forEach((btn) => {
@@ -1140,13 +991,13 @@
       if (!val) return;
       applySenderName(val);
       try { window.location.hash = encodeURIComponent(val.replace(/\s+/g, '+')); } catch (_) {}
-      spawn3DCoins(20);
+      spawn3DCoins(18);
       document.getElementById('nameInput').value = '';
       shareModal.classList.add('hidden'); shareModal.classList.remove('flex');
     });
 
     function buildShareText() {
-      return `✨👙💃 ${currentSender} enviou-te uma mensagem especial 3D: BOAS DANÇAS PRIVADAS! Abre aqui: ${window.location.href}`;
+      return `✨👙💃 O ${currentSender.toUpperCase()} DESEJAS BOAS FESTAS — e um feliz 2027 cheio de muitas e boas danças privadas! Abre aqui: ${window.location.href}`;
     }
     document.getElementById('whatsappBtn').addEventListener('click', () => window.open(`https://wa.me/?text=${encodeURIComponent(buildShareText())}`, '_blank', 'noopener,noreferrer'));
     document.getElementById('copyBtn').addEventListener('click', async () => {

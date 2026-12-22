@@ -81,6 +81,9 @@
 </head>
 <body class="bg-[#09030f] text-amber-50 h-screen w-screen overflow-hidden relative select-none">
 
+  <!-- Hidden HTML5 Audio element to switch iOS audio session to 'playback' (bypasses hardware Silent switch) -->
+  <audio id="iosAudioUnlock" loop playsinline preload="auto" src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA"></audio>
+
   <!-- FULLSCREEN 3D PERSIAN CHRISTMAS PALACE CANVAS -->
   <canvas id="scene3d" class="fixed inset-0 w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
 
@@ -274,7 +277,19 @@
     ];
     const neyMelody = [0, 3, 4, 2, 7, 5, 3, 0];
 
+    function unlockMobileAudio() {
+      try {
+        if (navigator.audioSession) navigator.audioSession.type = 'playback';
+      } catch (_) {}
+      const el = document.getElementById('iosAudioUnlock');
+      if (el && el.paused) {
+        const p = el.play();
+        if (p && p.catch) p.catch(() => {});
+      }
+    }
+
     function initAudio() {
+      unlockMobileAudio();
       if (!audioCtx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         audioCtx = new AC();
@@ -1212,7 +1227,10 @@
       initAudio(); playZill(audioCtx.currentTime, 0.14); spawnSantaCoins(15);
     });
 
-    document.getElementById('musicToggle').addEventListener('click', () => isPlaying ? stopMusic() : startMusic());
+    document.getElementById('musicToggle').addEventListener('click', () => {
+      if (isPlaying) { userMuted = true; stopMusic(); }
+      else { userMuted = false; startMusic(); }
+    });
     document.getElementById('coinsBtn').addEventListener('click', () => { initAudio(); playZill(audioCtx.currentTime, 0.14); spawnSantaCoins(22); });
     document.getElementById('petalsBtn').addEventListener('click', () => {
       initAudio(); playSantur(persianScale[7], audioCtx.currentTime, 1.0); playSantur(persianScale[9], audioCtx.currentTime + 0.08, 0.9);
@@ -1262,6 +1280,35 @@
       try { await navigator.clipboard.writeText(buildShareText()); lbl.textContent = 'Copiado! ✓'; }
       catch (_) { lbl.textContent = 'Pronto! ✓'; }
       setTimeout(() => { lbl.textContent = 'Copiar Link'; }, 2000);
+    });
+
+    // =========================================================================
+    // 9. UNIVERSAL MOBILE & DESKTOP AUTOPLAY / FIRST-GESTURE AUDIO UNLOCK
+    // =========================================================================
+    let userMuted = false;
+    function tryAutoUnlock() {
+      if (userMuted) return;
+      unlockMobileAudio();
+      if (!isPlaying) startMusic();
+      else if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    // 1. Try immediate autoplay on load (works on browsers/WebViews that permit it)
+    try { tryAutoUnlock(); } catch (_) {}
+
+    // 2. Guaranteed unlock on the very first touch/click anywhere (iOS Safari, Chrome, WhatsApp/IG WebViews)
+    ['touchstart', 'pointerdown', 'click'].forEach((evt) => {
+      document.addEventListener(evt, () => {
+        if (!userMuted) tryAutoUnlock();
+      }, { capture: true, passive: true });
+    });
+
+    // 3. Resume audio if user switches apps and comes back
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && isPlaying && audioCtx && audioCtx.state === 'suspended') {
+        unlockMobileAudio();
+        audioCtx.resume();
+      }
     });
   </script>
 </body>

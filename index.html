@@ -17,6 +17,29 @@
       0%, 100% { box-shadow: 0 0 20px rgba(217, 119, 6, 0.55), 0 0 42px rgba(190, 24, 93, 0.35); transform: scale(1); }
       50% { box-shadow: 0 0 36px rgba(245, 158, 11, 0.9), 0 0 70px rgba(190, 24, 93, 0.6); transform: scale(1.035); }
     }
+    @keyframes neonPulse {
+      0%, 100% {
+        text-shadow:
+          0 0 6px #fff,
+          0 0 16px #ff2a85,
+          0 0 32px #ff2a85,
+          0 0 58px #f59e0b,
+          0 0 85px #ec4899;
+      }
+      50% {
+        text-shadow:
+          0 0 10px #fff,
+          0 0 24px #ff2a85,
+          0 0 48px #ec4899,
+          0 0 80px #fbbf24,
+          0 0 115px #ff2a85;
+      }
+    }
+    .neon-title {
+      color: #fff7fb;
+      -webkit-text-stroke: 1px rgba(255, 210, 235, 0.75);
+      animation: neonPulse 1.8s ease-in-out infinite;
+    }
     .gold-text {
       background: linear-gradient(90deg, #fef3c7, #f59e0b, #fbbf24, #d97706, #fef3c7);
       background-size: 220% auto;
@@ -94,13 +117,13 @@
     </div>
   </header>
 
-  <!-- FLOATING TITLE BANNER -->
-  <div id="titleBanner" class="fixed top-14 left-0 right-0 z-10 text-center pointer-events-none px-4 opacity-0 transition-opacity duration-1000">
-    <h2 class="text-2xl sm:text-4xl font-black uppercase tracking-wide gold-text drop-shadow-[0_4px_20px_rgba(0,0,0,0.92)]">
-      Boas Danças Privadas!
+  <!-- FLOATING NEON TITLE BANNER -->
+  <div id="titleBanner" class="fixed top-14 left-0 right-0 z-10 text-center pointer-events-none px-3 opacity-0 transition-opacity duration-1000">
+    <h2 id="neonHeadline" class="text-2xl sm:text-4xl md:text-5xl font-black uppercase tracking-wider leading-tight neon-title max-w-3xl mx-auto">
+      O RUI DIAS DESEJA-TE UMAS BOAS FESTAS
     </h2>
-    <p class="text-[11px] sm:text-xs text-amber-100/90 font-medium drop-shadow max-w-md mx-auto mt-0.5">
-      <strong id="msgSender" class="text-amber-300">Rui Dias</strong> deseja-te bikinis a brilhar, ritmo persa sem travões e muitas danças privadas! 👙💃
+    <p class="text-xs sm:text-sm text-amber-200 font-bold drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] max-w-md mx-auto mt-1.5 tracking-wide">
+      ✨ E muitas e boas danças privadas! 👙💃
     </p>
   </div>
 
@@ -181,8 +204,8 @@
       currentSender = name.trim() || 'Rui Dias';
       document.getElementById('introSender').textContent = currentSender;
       document.getElementById('cardSender').textContent = currentSender;
-      document.getElementById('msgSender').textContent = currentSender;
-      document.title = `${currentSender} deseja-te Boas Danças Privadas! ✨`;
+      document.getElementById('neonHeadline').textContent = `O ${currentSender.toUpperCase()} DESEJA-TE UMAS BOAS FESTAS`;
+      document.title = `O ${currentSender} deseja-te umas Boas Festas! ✨`;
     }
     applySenderName(currentSender);
 

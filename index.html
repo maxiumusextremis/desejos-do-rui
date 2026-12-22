@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta property="og:title" content="✨ O RUI DIAS DESEJAS BOAS FESTAS 👙💃" />
+  <meta property="og:title" content="✨ O RUI DIAS DESEJA-LHE BOAS FESTAS 👙💃🎅" />
   <meta property="og:description" content="E um feliz 2027 cheio de muitas e boas danças privadas! Toca para abrir o Palácio Persa 3D com som." />
   <meta property="og:type" content="website" />
-  <title>O Rui Dias desejas Boas Festas! ✨</title>
+  <title>O Rui Dias deseja-lhe Boas Festas! ✨</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @keyframes gpuPulse {
@@ -40,16 +40,13 @@
       border: 1px solid rgba(217, 160, 74, 0.42);
       box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
     }
-    .btn-pulse {
-      will-change: transform;
-      animation: gpuPulse 2s ease-in-out infinite;
-    }
+    .btn-pulse { will-change: transform; animation: gpuPulse 2s ease-in-out infinite; }
     body { touch-action: none; }
   </style>
 </head>
 <body class="bg-[#09030f] text-amber-50 h-screen w-screen overflow-hidden relative select-none">
 
-  <!-- FULLSCREEN 3D PERSIAN PALACE & REALISTIC DANCER CANVAS -->
+  <!-- FULLSCREEN 3D PERSIAN CHRISTMAS PALACE CANVAS -->
   <canvas id="scene3d" class="fixed inset-0 w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
 
   <!-- VELVET CURTAIN INTRO -->
@@ -58,11 +55,11 @@
     <div id="curtainRight" class="absolute inset-y-0 right-0 w-1/2 curtain-velvet border-l-4 border-amber-500/70"></div>
 
     <div id="introBox" class="relative z-10 max-w-sm w-[90%] hud-glass rounded-3xl p-7 text-center flex flex-col items-center gap-4 transition-all duration-500">
-      <div class="text-xs uppercase tracking-[0.28em] text-amber-300/90 font-bold">
-        ✦ Palácio Persa 3D · Edição VIP ✦
+      <div class="text-xs uppercase tracking-[0.26em] text-amber-300/90 font-bold">
+        ✦ Palácio Persa de Natal 3D ✦
       </div>
       <div class="w-20 h-20 rounded-full bg-gradient-to-br from-amber-500/25 via-rose-700/30 to-stone-950/70 border-2 border-amber-400/70 flex items-center justify-center">
-        <span class="text-4xl">👙</span>
+        <span class="text-4xl">🎅</span>
       </div>
       <div class="space-y-1">
         <p class="text-amber-100/80 text-sm">Convite privado de</p>
@@ -73,41 +70,42 @@
         ✨ Abrir as Cortinas ✨
       </button>
       <p class="text-xs text-amber-200/70">
-        🥁 Música Persa ao vivo • Arrasta o ecrã para navegar em 3D
+        🥁 Orquestra Persa ao vivo • Arrasta o ecrã para navegar em 3D
       </p>
     </div>
   </div>
 
-  <!-- TOP HUD -->
-  <header id="topHud" class="fixed top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none opacity-0 transition-opacity duration-700">
-    <div class="pointer-events-auto flex items-center gap-2 hud-glass rounded-full px-3.5 py-1.5">
-      <span class="text-xs uppercase tracking-wider text-amber-300 font-bold">De:</span>
-      <span id="cardSender" class="text-xs font-black text-white">Rui Dias</span>
-      <span class="text-amber-400/40">|</span>
-      <span class="text-xs font-bold text-amber-200">🪙 <span id="coinCounter">0</span></span>
-    </div>
+  <!-- TOP HUD + FLOATING NEON TITLE BANNER (stacked so they never overlap on mobile) -->
+  <div id="topStack" class="fixed top-2.5 left-2.5 right-2.5 z-20 flex flex-col gap-2 pointer-events-none opacity-0 transition-opacity duration-700">
+    <header class="flex items-center justify-between gap-1.5 w-full">
+      <div class="pointer-events-auto flex items-center gap-1.5 hud-glass rounded-full px-3 py-1.5 shrink-0">
+        <span class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">De:</span>
+        <span id="cardSender" class="text-[11px] sm:text-xs font-black text-white max-w-[90px] sm:max-w-none truncate">Rui Dias</span>
+        <span class="text-amber-400/40">|</span>
+        <span class="text-[11px] sm:text-xs font-bold text-amber-200">🪙 <span id="coinCounter">0</span></span>
+      </div>
 
-    <div class="pointer-events-auto flex items-center gap-1.5">
-      <button id="musicToggle" type="button"
-        class="hud-glass rounded-full px-3 py-1.5 text-xs font-bold text-amber-200 hover:bg-amber-900/40 transition cursor-pointer flex items-center gap-1.5">
-        <span id="musicIcon">🔊</span>
-        <span class="hidden sm:inline" id="musicLabel">Música Persa</span>
-      </button>
-      <button id="shareDrawerBtn" type="button"
-        class="rounded-full px-3.5 py-1.5 bg-gradient-to-r from-amber-500 to-rose-600 text-white font-black text-xs shadow-lg hover:brightness-110 transition cursor-pointer">
-        ✨ Criar com o teu Nome
-      </button>
-    </div>
-  </header>
+      <div class="pointer-events-auto flex items-center gap-1.5 shrink-0">
+        <button id="musicToggle" type="button"
+          class="hud-glass rounded-full px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-bold text-amber-200 hover:bg-amber-900/40 transition cursor-pointer flex items-center gap-1">
+          <span id="musicIcon">🔊</span>
+          <span class="hidden sm:inline" id="musicLabel">Orquestra Persa</span>
+        </button>
+        <button id="shareDrawerBtn" type="button"
+          class="rounded-full px-3 sm:px-3.5 py-1.5 bg-gradient-to-r from-amber-500 to-rose-600 text-white font-black text-[11px] sm:text-xs shadow-lg hover:brightness-110 transition cursor-pointer whitespace-nowrap">
+          ✨ <span class="sm:hidden">Teu Nome</span><span class="hidden sm:inline">Criar com o teu Nome</span>
+        </button>
+      </div>
+    </header>
 
-  <!-- FLOATING NEON TITLE BANNER -->
-  <div id="titleBanner" class="fixed top-14 left-0 right-0 z-10 text-center pointer-events-none px-3 opacity-0 transition-opacity duration-1000">
-    <h2 id="neonHeadline" class="text-2xl sm:text-4xl md:text-5xl font-black uppercase tracking-wider leading-tight neon-title max-w-3xl mx-auto">
-      O RUI DIAS DESEJAS BOAS FESTAS
-    </h2>
-    <p class="text-xs sm:text-sm text-amber-200 font-bold max-w-lg mx-auto mt-1.5 tracking-wide" style="text-shadow: 0 2px 8px rgba(0,0,0,0.95);">
-      ✨ E um feliz 2027 cheio de muitas e boas danças privadas! 👙💃
-    </p>
+    <div id="titleBanner" class="text-center pointer-events-none px-2 pt-0.5">
+      <h2 id="neonHeadline" class="text-xl sm:text-4xl md:text-5xl font-black uppercase tracking-wider leading-tight neon-title max-w-3xl mx-auto">
+        O RUI DIAS DESEJA-LHE BOAS FESTAS
+      </h2>
+      <p class="text-[11px] sm:text-sm text-amber-200 font-bold max-w-lg mx-auto mt-1 tracking-wide" style="text-shadow: 0 2px 8px rgba(0,0,0,0.95);">
+        ✨ E um feliz 2027 cheio de muitas e boas danças privadas! 👙💃
+      </p>
+    </div>
   </div>
 
   <!-- BOTTOM INTERACTIVE 3D CONTROLS HUD -->
@@ -129,11 +127,11 @@
     <div class="pointer-events-auto grid grid-cols-2 gap-2">
       <button id="coinsBtn" type="button"
         class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-stone-950 font-black text-xs shadow-lg active:scale-95 transition cursor-pointer">
-        🪙 Atirar Moedas ao Palco
+        🎅 Pai Natal: Atirar Moedas!
       </button>
       <button id="petalsBtn" type="button"
         class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-rose-600 to-pink-700 text-white font-black text-xs shadow-lg active:scale-95 transition cursor-pointer">
-        🌹 Lançar Pétalas &amp; Luz
+        🌹 Pétalas &amp; Brinde das Renas
       </button>
     </div>
   </footer>
@@ -187,21 +185,49 @@
       currentSender = name.trim() || 'Rui Dias';
       document.getElementById('introSender').textContent = currentSender;
       document.getElementById('cardSender').textContent = currentSender;
-      document.getElementById('neonHeadline').textContent = `O ${currentSender.toUpperCase()} DESEJAS BOAS FESTAS`;
-      document.title = `O ${currentSender} desejas Boas Festas! ✨`;
+      document.getElementById('neonHeadline').textContent = `O ${currentSender.toUpperCase()} DESEJA-LHE BOAS FESTAS`;
+      document.title = `O ${currentSender} deseja-lhe Boas Festas! ✨`;
     }
     applySenderName(currentSender);
 
     // =========================================================================
-    // 2. LIGHTWEIGHT PERSIAN MUSIC ENGINE (Pre-allocated buffers, zero GC)
+    // 2. EXPANDED PERSIAN ORCHESTRA ENGINE (Santur + Tar + Tombak + Daf + Ney + Zills)
+    //    Zero per-hit buffer allocation — lightweight for mobile & desktop
     // =========================================================================
-    let audioCtx = null, masterGain = null, reverbNode = null, bakNoiseBuf = null;
-    let isPlaying = false, musicTimer = null, stepIndex = 0, stepMs = 165;
+    let audioCtx = null, masterGain = null, reverbNode = null, bakNoiseBuf = null, dafRingBuf = null;
+    let isPlaying = false, musicTimer = null, stepIndex = 0, stepMs = 162;
     let beatEnergy = 0, danceSpeedMult = 1.0;
 
-    const persianScale = [293.66, 307.50, 369.99, 392.00, 440.00, 466.16, 523.25, 587.33, 615.00, 739.99];
-    const santurPhrase = [0, -1, 2, 3, 4, 3, 2, 1, 0, -1, 4, 3, 4, 5, 7, 6, 5, 4, 3, 2, 1, 2, 0, -1];
-    const neyRoots = [0, 3, 4, 0];
+    // Persian Homayoun / Esfahan scale with authentic koron microtones
+    const persianScale = [
+      293.66, // 0: D4
+      307.50, // 1: Eb-4 (koron)
+      369.99, // 2: F#4
+      392.00, // 3: G4
+      440.00, // 4: A4
+      466.16, // 5: Bb4
+      523.25, // 6: C5
+      587.33, // 7: D5
+      615.00, // 8: Eb-5
+      739.99, // 9: F#5
+      783.99  // 10: G5
+    ];
+
+    // 48-step rich Persian Reng melody (8 bars of 6/8)
+    const santurPhrase = [
+      0, -1, 2, 3, 4, 3,   2, 1, 0, -1, 4, 3,
+      4, 5, 7, 6, 5, 4,    3, 2, 1, 2, 0, -1,
+      4, -1, 7, 8, 9, 8,   7, 6, 5, 4, 5, 3,
+      2, 3, 4, 3, 2, 1,    0, 2, 1, 0, -1, -1
+    ];
+    // Tar (Persian lute) bass/counter-melody an octave lower
+    const tarPhrase = [
+      0, -1, -1, 4, -1, 3,  2, -1, 0, -1, 4, -1,
+      4, -1, 7, -1, 5, -1,  3, -1, 1, -1, 0, -1,
+      4, -1, -1, 7, -1, 5,  4, -1, 3, -1, 2, -1,
+      2, -1, 4, -1, 1, -1,  0, -1, -1, 0, -1, -1
+    ];
+    const neyMelody = [0, 3, 4, 2, 7, 5, 3, 0];
 
     function initAudio() {
       if (!audioCtx) {
@@ -210,22 +236,28 @@
         masterGain = audioCtx.createGain();
         masterGain.gain.value = 0.78;
 
-        // Pre-generate shared noise buffer for Tombak Bak (zero per-hit allocation)
+        // Shared Tombak Bak noise buffer
         const nLen = Math.floor(audioCtx.sampleRate * 0.055);
         bakNoiseBuf = audioCtx.createBuffer(1, nLen, audioCtx.sampleRate);
         const nd = bakNoiseBuf.getChannelData(0);
         for (let i = 0; i < nLen; i++) nd[i] = (Math.random() * 2 - 1) * Math.exp(-i / (nLen * 0.22));
 
-        // Lightweight mono impulse reverb (1.4s)
-        const rLen = Math.floor(audioCtx.sampleRate * 1.4);
+        // Shared Daf metallic ring (zanjir) buffer
+        const dLen = Math.floor(audioCtx.sampleRate * 0.14);
+        dafRingBuf = audioCtx.createBuffer(1, dLen, audioCtx.sampleRate);
+        const dd = dafRingBuf.getChannelData(0);
+        for (let i = 0; i < dLen; i++) dd[i] = (Math.random() * 2 - 1) * Math.exp(-i / (dLen * 0.35));
+
+        // Lightweight mono hall reverb (1.5s)
+        const rLen = Math.floor(audioCtx.sampleRate * 1.5);
         const imp = audioCtx.createBuffer(1, rLen, audioCtx.sampleRate);
         const id = imp.getChannelData(0);
-        for (let i = 0; i < rLen; i++) id[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / rLen, 2.6);
+        for (let i = 0; i < rLen; i++) id[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / rLen, 2.5);
         reverbNode = audioCtx.createConvolver();
         reverbNode.buffer = imp;
 
         const wet = audioCtx.createGain();
-        wet.gain.value = 0.30;
+        wet.gain.value = 0.32;
         masterGain.connect(audioCtx.destination);
         masterGain.connect(reverbNode);
         reverbNode.connect(wet);
@@ -237,12 +269,12 @@
     function playTombakTom(t, acc) {
       const o = audioCtx.createOscillator(), g = audioCtx.createGain();
       o.type = 'sine';
-      o.frequency.setValueAtTime(158, t);
-      o.frequency.exponentialRampToValueAtTime(60, t + 0.14);
-      g.gain.setValueAtTime(0.45 * acc, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+      o.frequency.setValueAtTime(160, t);
+      o.frequency.exponentialRampToValueAtTime(58, t + 0.14);
+      g.gain.setValueAtTime(0.46 * acc, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.27);
       o.connect(g); g.connect(masterGain);
-      o.start(t); o.stop(t + 0.27);
+      o.start(t); o.stop(t + 0.28);
       beatEnergy = Math.min(1, beatEnergy + 0.85 * acc);
     }
 
@@ -254,31 +286,57 @@
       beatEnergy = Math.min(1, beatEnergy + 0.35 * acc);
     }
 
+    // Daf frame drum ring shake
+    function playDafShake(t, acc) {
+      const s = audioCtx.createBufferSource(); s.buffer = dafRingBuf;
+      const f = audioCtx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 4800;
+      const g = audioCtx.createGain(); g.gain.setValueAtTime(0.11 * acc, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+      s.connect(f); f.connect(g); g.connect(masterGain); s.start(t);
+    }
+
+    // Santur hammered dulcimer (detuned metallic pair)
     function playSantur(freq, t, vel) {
       for (let idx = 0; idx < 2; idx++) {
         const o = audioCtx.createOscillator(), f = audioCtx.createBiquadFilter(), g = audioCtx.createGain();
         o.type = 'triangle';
-        o.frequency.setValueAtTime(idx === 0 ? freq : freq * 1.0032, t);
-        f.type = 'lowpass'; f.frequency.setValueAtTime(3800, t); f.frequency.exponentialRampToValueAtTime(850, t + 0.42);
-        const amp = (idx === 0 ? 0.12 : 0.09) * vel;
+        o.frequency.setValueAtTime(idx === 0 ? freq : freq * 1.0034, t);
+        f.type = 'lowpass'; f.frequency.setValueAtTime(4000, t); f.frequency.exponentialRampToValueAtTime(850, t + 0.44);
+        const amp = (idx === 0 ? 0.115 : 0.085) * vel;
         g.gain.setValueAtTime(0.0001, t);
-        g.gain.linearRampToValueAtTime(amp, t + 0.007);
-        g.gain.exponentialRampToValueAtTime(0.0008, t + 0.50);
+        g.gain.linearRampToValueAtTime(amp, t + 0.006);
+        g.gain.exponentialRampToValueAtTime(0.0008, t + 0.52);
         o.connect(f); f.connect(g); g.connect(masterGain);
-        o.start(t); o.stop(t + 0.52);
+        o.start(t); o.stop(t + 0.54);
       }
     }
 
+    // Tar (Persian plucked lute with warm resonant lowpass & subtle microtonal bend)
+    function playTar(freq, t, vel) {
+      const o = audioCtx.createOscillator(), f = audioCtx.createBiquadFilter(), g = audioCtx.createGain();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(freq * 0.5 * 0.985, t);
+      o.frequency.exponentialRampToValueAtTime(freq * 0.5, t + 0.045);
+      f.type = 'lowpass'; f.frequency.setValueAtTime(1600, t); f.frequency.exponentialRampToValueAtTime(360, t + 0.38);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.12 * vel, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0008, t + 0.46);
+      o.connect(f); f.connect(g); g.connect(masterGain);
+      o.start(t); o.stop(t + 0.48);
+    }
+
+    // Ney (Persian reed flute with vibrato)
     function playNey(freq, t, dur) {
-      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      const o = audioCtx.createOscillator(), lfo = audioCtx.createOscillator(), lfoG = audioCtx.createGain(), g = audioCtx.createGain();
       o.type = 'sine';
       o.frequency.setValueAtTime(freq * 0.992, t);
       o.frequency.linearRampToValueAtTime(freq, t + 0.14);
+      lfo.frequency.value = 5.4; lfoG.gain.value = freq * 0.008;
+      lfo.connect(lfoG); lfoG.connect(o.frequency);
       g.gain.setValueAtTime(0.0001, t);
       g.gain.linearRampToValueAtTime(0.055, t + dur * 0.35);
       g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
       o.connect(g); g.connect(masterGain);
-      o.start(t); o.stop(t + dur + 0.05);
+      lfo.start(t); o.start(t); lfo.stop(t + dur + 0.05); o.stop(t + dur + 0.05);
     }
 
     function playZill(t, vol) {
@@ -295,19 +353,24 @@
       if (!isPlaying || !audioCtx) return;
       const now = audioCtx.currentTime;
       const b = stepIndex % 6;
-      if (b === 0) { playTombakTom(now, 1.0); playZill(now, 0.045); }
+      if (b === 0) { playTombakTom(now, 1.0); playDafShake(now, 0.9); playZill(now, 0.04); }
       else if (b === 2) playTombakBak(now, 0.9);
-      else if (b === 3) { playTombakTom(now, 0.85); playZill(now, 0.04); }
-      else if (b === 4) playTombakBak(now, 0.7);
-      else if (b === 5) { playTombakBak(now, 0.55); playTombakBak(now + 0.065, 0.45); }
+      else if (b === 3) { playTombakTom(now, 0.85); playZill(now, 0.038); }
+      else if (b === 4) playTombakBak(now, 0.72);
+      else if (b === 5) { playTombakBak(now, 0.55); playTombakBak(now + 0.065, 0.45); playDafShake(now, 0.5); }
 
-      const n = santurPhrase[stepIndex % santurPhrase.length];
-      if (n >= 0) {
-        playSantur(persianScale[n], now, b === 0 || b === 3 ? 1.1 : 0.85);
-        if (b === 0 && stepIndex % 12 === 0) playSantur(persianScale[n], now + 0.075, 0.65);
+      const idx48 = stepIndex % 48;
+      const sn = santurPhrase[idx48];
+      if (sn >= 0) {
+        playSantur(persianScale[sn], now, b === 0 || b === 3 ? 1.1 : 0.85);
+        if (b === 0 && stepIndex % 12 === 0) playSantur(persianScale[sn], now + 0.072, 0.65);
       }
+      const tn = tarPhrase[idx48];
+      if (tn >= 0) playTar(persianScale[tn], now, 0.9);
+
       if (b === 0) {
-        playNey(persianScale[neyRoots[Math.floor((stepIndex % 24) / 6)]] * 2, now, (stepMs * 5.5) / 1000);
+        const bar = Math.floor(idx48 / 6);
+        playNey(persianScale[neyMelody[bar]] * 2, now, (stepMs * 5.6) / 1000);
       }
       stepIndex++;
     }
@@ -317,7 +380,7 @@
       if (isPlaying) return;
       isPlaying = true;
       document.getElementById('musicIcon').textContent = '🔊';
-      document.getElementById('musicLabel').textContent = 'Música Persa';
+      document.getElementById('musicLabel').textContent = 'Orquestra Persa';
       tickMusic();
       musicTimer = setInterval(tickMusic, stepMs);
     }
@@ -330,7 +393,7 @@
     }
 
     // =========================================================================
-    // 3. PRE-RENDERED GLOW SPRITES (20x faster than per-frame RadialGradients)
+    // 3. PRE-RENDERED GLOW SPRITES (Ultra-fast Canvas2D)
     // =========================================================================
     function makeGlowSprite(size, c0, c1, c2) {
       const c = document.createElement('canvas');
@@ -338,42 +401,31 @@
       const gctx = c.getContext('2d');
       const r = size / 2;
       const g = gctx.createRadialGradient(r, r, r * 0.05, r, r, r);
-      g.addColorStop(0, c0);
-      g.addColorStop(0.35, c1);
-      g.addColorStop(0.7, c2);
-      g.addColorStop(1, 'rgba(0,0,0,0)');
-      gctx.fillStyle = g;
-      gctx.fillRect(0, 0, size, size);
+      g.addColorStop(0, c0); g.addColorStop(0.35, c1); g.addColorStop(0.7, c2); g.addColorStop(1, 'rgba(0,0,0,0)');
+      gctx.fillStyle = g; gctx.fillRect(0, 0, size, size);
       return c;
     }
-
     const sprAmberGlow = makeGlowSprite(96, '#fef3c7', 'rgba(245,158,11,0.85)', 'rgba(217,119,6,0.2)');
     const sprRoseGlow  = makeGlowSprite(96, '#ffe4e6', 'rgba(225,29,72,0.8)',  'rgba(190,24,93,0.18)');
     const sprFireGlow  = makeGlowSprite(96, '#fef08a', 'rgba(245,158,11,0.9)', 'rgba(220,38,38,0.32)');
     const sprMoon      = makeGlowSprite(128, '#fef3c7', 'rgba(254,243,199,0.7)', 'rgba(245,158,11,0.15)');
 
     // =========================================================================
-    // 4. HIGH-FPS 3D PERSIAN PALACE + VOLUPTUOUS DANCER ENGINE
+    // 4. HIGH-FPS 3D PERSIAN CHRISTMAS PALACE ENGINE
     // =========================================================================
     const canvas = document.getElementById('scene3d');
     const ctx = canvas.getContext('2d', { alpha: false });
     let W = 0, H = 0, FOV = 500, skyGrad = null;
 
     function resize() {
-      // Cap DPR at 1.5 for buttery 60fps on iPhone Retina & Android
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      W = window.innerWidth;
-      H = window.innerHeight;
+      W = window.innerWidth; H = window.innerHeight;
       FOV = Math.min(W, H) * 0.94;
-      canvas.width = Math.floor(W * dpr);
-      canvas.height = Math.floor(H * dpr);
+      canvas.width = Math.floor(W * dpr); canvas.height = Math.floor(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
       skyGrad = ctx.createLinearGradient(0, 0, 0, H);
-      skyGrad.addColorStop(0, '#070b1a');
-      skyGrad.addColorStop(0.42, '#16122e');
-      skyGrad.addColorStop(0.72, '#32142e');
-      skyGrad.addColorStop(1, '#12060f');
+      skyGrad.addColorStop(0, '#070b1a'); skyGrad.addColorStop(0.42, '#16122e');
+      skyGrad.addColorStop(0.72, '#32142e'); skyGrad.addColorStop(1, '#12060f');
     }
     window.addEventListener('resize', resize);
     resize();
@@ -381,9 +433,8 @@
     let camMode = 'auto';
     const cam = { x: 0, y: 1.42, z: -4.65, yaw: 0, pitch: -0.04, targetYaw: 0, targetPitch: -0.04, dist: 4.65, targetDist: 4.65 };
     let isDragging = false, lastX = 0, lastY = 0;
-
-    // Pre-computed camera trig per frame
     let camCY = 1, camSY = 0, camCP = 1, camSP = 0;
+
     function project(x, y, z) {
       const dx = x - cam.x, dy = y - cam.y, dz = z - cam.z;
       const rx = dx * camCY + dz * camSY;
@@ -397,10 +448,6 @@
 
     const archRows = [{ z: -1.6, xSpan: 3.3 }, { z: 1.8, xSpan: 3.3 }, { z: 5.2, xSpan: 3.3 }];
     const braziers = [{ x: -2.05, z: 0.3 }, { x: 2.05, z: 0.3 }, { x: -2.2, z: 3.6 }, { x: 2.2, z: 3.6 }];
-    const cushions = [
-      { x: -2.5, z: 2.2, col: '#7f1d1d' }, { x: -2.0, z: 2.6, col: '#1e3a5f' },
-      { x: 2.5,  z: 2.2, col: '#7f1d1d' }, { x: 2.0,  z: 2.6, col: '#581c4f' }
-    ];
     const lanterns = [
       { x: -2.2, y: 3.35, z: -0.4, spr: sprAmberGlow, phase: 0 },
       { x: 2.2,  y: 3.35, z: -0.4, spr: sprRoseGlow,  phase: 1.4 },
@@ -408,50 +455,54 @@
       { x: 2.4,  y: 3.65, z: 2.9,  spr: sprRoseGlow,  phase: 4.0 },
       { x: 0,    y: 4.1,  z: 4.6,  spr: sprAmberGlow, phase: 0.8 }
     ];
-    const stars = Array.from({ length: 65 }, () => ({
-      x: (Math.random() - 0.5) * 30, y: 2.2 + Math.random() * 11, z: 11 + Math.random() * 5,
-      r: 0.8 + Math.random() * 1.4, tw: Math.random() * 6.28
+    const stars = Array.from({ length: 60 }, () => ({
+      x: (Math.random() - 0.5) * 30, y: 2.2 + Math.random() * 11, z: 11 + Math.random() * 5, r: 0.8 + Math.random() * 1.4
     }));
 
-    // Pre-computed unit circle for Persian carpet (24 segments)
+    // 3D Falling Snowflakes (55 pre-allocated)
+    const snowflakes = Array.from({ length: 55 }, () => ({
+      x: (Math.random() - 0.5) * 9, y: Math.random() * 5.2, z: -2.5 + Math.random() * 9,
+      vy: 0.012 + Math.random() * 0.014, phase: Math.random() * 6.28, sz: 0.022 + Math.random() * 0.025
+    }));
+
     const rugCos = [], rugSin = [];
-    for (let i = 0; i <= 24; i++) {
-      const a = (i / 24) * Math.PI * 2;
-      rugCos.push(Math.cos(a)); rugSin.push(Math.sin(a));
-    }
+    for (let i = 0; i <= 24; i++) { const a = (i / 24) * 6.283; rugCos.push(Math.cos(a)); rugSin.push(Math.sin(a)); }
     const rugRadii = [1.75, 1.46, 1.12];
     const rugFills = ['rgba(127,29,29,0.42)', 'rgba(30,58,95,0.38)', 'rgba(159,18,57,0.35)'];
     const rugStrokes = ['rgba(245,158,11,0.7)', 'rgba(254,240,138,0.45)', 'rgba(254,240,138,0.4)'];
 
-    // Capped 3D Particles Pool (never lags mobile)
+    // Interactive State: Santa throw animation + Reindeer toast animation
+    let santaThrow = 0;
+    let reindeerToast = 0;
+
+    // 3D Particles (Coins thrown from Santa's hand, Rose Petals)
     const MAX_PARTICLES = 120;
     const particles3D = [];
-    for (let i = 0; i < 42; i++) {
-      particles3D.push({
-        type: 0, // 0=dust, 1=coin, 2=petal
-        x: (Math.random() - 0.5) * 8, y: Math.random() * 4.5, z: -2 + Math.random() * 8,
-        vx: (Math.random() - 0.5) * 0.004, vy: 0.004 + Math.random() * 0.006, vz: (Math.random() - 0.5) * 0.004,
-        rot: 0, vrot: 0, size: 0.028 + Math.random() * 0.03, life: 1, decay: 0
-      });
-    }
 
-    function spawn3DCoins(count) {
+    function spawnSantaCoins(count) {
       coinCount += count;
       document.getElementById('coinCounter').textContent = coinCount;
+      santaThrow = 1.0; // Triggers Santa throwing arm!
       for (let i = 0; i < count; i++) {
-        if (particles3D.length >= MAX_PARTICLES) particles3D.splice(42, 1);
-        const ang = Math.random() * 6.28, spd = 0.035 + Math.random() * 0.07;
+        if (particles3D.length >= MAX_PARTICLES) particles3D.shift();
+        // Launch in parabolic arc from Santa's hand (-1.3, 1.35, -0.3) toward dancer (0, 1.2, 0)
         particles3D.push({
-          type: 1, x: (Math.random() - 0.5) * 0.6, y: 1.7 + Math.random() * 0.7, z: (Math.random() - 0.5) * 0.6,
-          vx: Math.cos(ang) * spd, vy: 0.07 + Math.random() * 0.08, vz: Math.sin(ang) * spd,
-          rot: Math.random() * 6.28, vrot: 0.25 + Math.random() * 0.18, size: 0.068, life: 1, decay: 0.008
+          type: 1,
+          x: -1.28 + (Math.random() - 0.5) * 0.18,
+          y: 1.36 + (Math.random() - 0.5) * 0.15,
+          z: -0.28 + (Math.random() - 0.5) * 0.18,
+          vx: 0.048 + Math.random() * 0.045,
+          vy: 0.065 + Math.random() * 0.055,
+          vz: 0.012 + (Math.random() - 0.5) * 0.035,
+          rot: Math.random() * 6.28, vrot: 0.26 + Math.random() * 0.18, size: 0.068, life: 1, decay: 0.0075
         });
       }
     }
 
     function spawn3DPetals(count) {
+      reindeerToast = 1.0; // Reindeer raise their glasses to toast!
       for (let i = 0; i < count; i++) {
-        if (particles3D.length >= MAX_PARTICLES) particles3D.splice(42, 1);
+        if (particles3D.length >= MAX_PARTICLES) particles3D.shift();
         const ang = Math.random() * 6.28, spd = 0.025 + Math.random() * 0.05;
         particles3D.push({
           type: 2, x: (Math.random() - 0.5) * 2.4, y: 2.7 + Math.random() * 1.4, z: (Math.random() - 0.5) * 2.4,
@@ -461,7 +512,7 @@
       }
     }
 
-    // Silk Veil Trails (12 segments)
+    // Silk Veil Trails
     const veilL = Array.from({ length: 12 }, () => ({ x: -0.6, y: 1.4, z: 0.05 }));
     const veilR = Array.from({ length: 12 }, () => ({ x: 0.6, y: 1.4, z: 0.05 }));
     function updateVeil(trail, ax, ay, az, t) {
@@ -475,7 +526,194 @@
     }
 
     // =========================================================================
-    // 5. REALISTIC VOLUPTUOUS DANCER (4 Organic Choreographies)
+    // 5. CHRISTMAS 3D PROPS: TREE + PRESENTS, SANTA, REINDEER LOUNGE
+    // =========================================================================
+    function drawChristmasTree3D(t) {
+      const tx = -2.45, tz = 1.95;
+      const pBase = project(tx, 0, tz), pTop = project(tx, 2.55, tz);
+      if (!pBase || !pTop) return;
+      const s = pBase.scale;
+
+      // Trunk
+      ctx.fillStyle = '#451a03';
+      ctx.fillRect(pBase.x - s * 0.08, pBase.y - s * 0.28, s * 0.16, s * 0.28);
+
+      // 4 Layered Pine Tiers
+      const tiers = [
+        { y0: 0.25, y1: 1.15, w: 0.72 },
+        { y0: 0.85, y1: 1.65, w: 0.58 },
+        { y0: 1.38, y1: 2.12, w: 0.44 },
+        { y0: 1.85, y1: 2.52, w: 0.28 }
+      ];
+      for (let i = 0; i < 4; i++) {
+        const tr = tiers[i];
+        const pb = project(tx, tr.y0, tz), pt = project(tx, tr.y1, tz);
+        if (!pb || !pt) continue;
+        ctx.fillStyle = i % 2 === 0 ? '#064e3b' : '#065f46';
+        ctx.beginPath();
+        ctx.moveTo(pt.x, pt.y);
+        ctx.lineTo(pb.x - pb.scale * tr.w, pb.y);
+        ctx.lineTo(pb.x + pb.scale * tr.w, pb.y);
+        ctx.closePath(); ctx.fill();
+      }
+
+      // Twinkling Christmas Ornaments & Lights
+      const lightCols = ['#ef4444', '#fbbf24', '#38bdf8', '#f472b6'];
+      for (let i = 0; i < 12; i++) {
+        const ly = 0.45 + (i / 12) * 1.85;
+        const spread = (1 - (ly - 0.3) / 2.3) * 0.52;
+        const lx = tx + Math.sin(i * 2.1) * spread;
+        const pl = project(lx, ly, tz - 0.12);
+        if (!pl) continue;
+        const on = Math.sin(t * 5 + i * 1.3) > -0.2;
+        ctx.fillStyle = on ? lightCols[i % 4] : '#78350f';
+        ctx.beginPath(); ctx.arc(pl.x, pl.y, Math.max(2, pl.scale * 0.042), 0, 6.28); ctx.fill();
+      }
+
+      // Glowing Golden Star on Top
+      const sr = Math.max(10, pTop.scale * 0.32);
+      ctx.drawImage(sprAmberGlow, pTop.x - sr, pTop.y - sr, sr * 2, sr * 2);
+
+      // Wrapped Christmas Presents underneath
+      const gifts = [
+        { dx: -0.35, dz: -0.25, w: 0.24, h: 0.22, col: '#dc2626', rib: '#fde047' },
+        { dx: 0.12,  dz: -0.32, w: 0.28, h: 0.20, col: '#2563eb', rib: '#fef08a' },
+        { dx: 0.42,  dz: -0.15, w: 0.22, h: 0.26, col: '#16a34a', rib: '#ef4444' }
+      ];
+      for (let i = 0; i < gifts.length; i++) {
+        const g = gifts[i], pg = project(tx + g.dx, 0, tz + g.dz);
+        if (!pg) continue;
+        const gw = pg.scale * g.w, gh = pg.scale * g.h;
+        ctx.fillStyle = g.col;
+        ctx.fillRect(pg.x - gw * 0.5, pg.y - gh, gw, gh);
+        ctx.fillStyle = g.rib;
+        ctx.fillRect(pg.x - gw * 0.08, pg.y - gh, gw * 0.16, gh);
+        ctx.fillRect(pg.x - gw * 0.5, pg.y - gh * 0.56, gw, gh * 0.14);
+      }
+    }
+
+    function drawSanta3D(t) {
+      const sx = -1.55, sz = -0.35;
+      const pBase = project(sx, 0, sz), pTorso = project(sx, 0.92, sz), pHead = project(sx, 1.56, sz);
+      if (!pBase || !pTorso || !pHead) return;
+      const s = pBase.scale;
+
+      // Boots & Legs
+      ctx.fillStyle = '#1c1917';
+      ctx.fillRect(pBase.x - s * 0.18, pBase.y - s * 0.22, s * 0.14, s * 0.22);
+      ctx.fillRect(pBase.x + s * 0.04, pBase.y - s * 0.22, s * 0.14, s * 0.22);
+      ctx.fillStyle = '#b91c1c';
+      ctx.fillRect(pBase.x - s * 0.17, pBase.y - s * 0.58, s * 0.13, s * 0.38);
+      ctx.fillRect(pBase.x + s * 0.04, pBase.y - s * 0.58, s * 0.13, s * 0.38);
+
+      // Jolly Round Santa Belly (Red Coat + White Fur Trim + Black Belt)
+      ctx.fillStyle = '#dc2626';
+      ctx.beginPath(); ctx.ellipse(pTorso.x, pTorso.y, s * 0.28, s * 0.36, 0, 0, 6.28); ctx.fill();
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(pTorso.x - s * 0.26, pTorso.y + s * 0.24, s * 0.52, s * 0.09);
+      ctx.fillStyle = '#1c1917';
+      ctx.fillRect(pTorso.x - s * 0.27, pTorso.y + s * 0.02, s * 0.54, s * 0.09);
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = Math.max(1.5, s * 0.02);
+      ctx.strokeRect(pTorso.x - s * 0.06, pTorso.y + s * 0.01, s * 0.12, s * 0.11);
+
+      // Bag of Gold Coins on Left Side
+      ctx.fillStyle = '#78350f';
+      ctx.beginPath(); ctx.ellipse(pTorso.x - s * 0.32, pTorso.y + s * 0.16, s * 0.16, s * 0.22, 0.2, 0, 6.28); ctx.fill();
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath(); ctx.arc(pTorso.x - s * 0.32, pTorso.y - s * 0.02, s * 0.07, 0, 6.28); ctx.fill();
+
+      // Santa Head, White Beard & Red Hat
+      ctx.fillStyle = '#fed7aa';
+      ctx.beginPath(); ctx.arc(pHead.x, pHead.y, s * 0.14, 0, 6.28); ctx.fill();
+      // Fluffy White Beard
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath(); ctx.ellipse(pHead.x, pHead.y + s * 0.11, s * 0.16, s * 0.14, 0, 0, 6.28); ctx.fill();
+      // Santa Hat
+      ctx.fillStyle = '#dc2626';
+      ctx.beginPath();
+      ctx.moveTo(pHead.x - s * 0.16, pHead.y - s * 0.06);
+      ctx.lineTo(pHead.x + s * 0.16, pHead.y - s * 0.06);
+      ctx.lineTo(pHead.x - s * 0.10, pHead.y - s * 0.34);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(pHead.x - s * 0.17, pHead.y - s * 0.10, s * 0.34, s * 0.06);
+      ctx.beginPath(); ctx.arc(pHead.x - s * 0.11, pHead.y - s * 0.34, s * 0.045, 0, 6.28); ctx.fill();
+
+      // Animated Throwing Arm (throws coins toward dancer!)
+      const throwArc = santaThrow > 0 ? Math.sin(santaThrow * Math.PI) * 0.45 : Math.sin(t * 2.5) * 0.06;
+      const handX = pTorso.x + s * (0.34 + throwArc * 0.35);
+      const handY = pTorso.y - s * (0.12 + throwArc * 0.45);
+      ctx.strokeStyle = '#dc2626'; ctx.lineWidth = Math.max(4, s * 0.11); ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(pTorso.x + s * 0.18, pTorso.y - s * 0.12); ctx.lineTo(handX, handY); ctx.stroke();
+      // White glove holding gold coin
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath(); ctx.arc(handX, handY, s * 0.055, 0, 6.28); ctx.fill();
+      if (santaThrow > 0.2) {
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath(); ctx.arc(handX + s * 0.06, handY - s * 0.04, s * 0.04, 0, 6.28); ctx.fill();
+      }
+    }
+
+    function drawReindeerLounge3D(t) {
+      const lx = 2.15, lz = 1.95;
+      const pSofa = project(lx + 0.15, 0.38, lz + 0.22);
+      const pTable = project(lx - 0.15, 0.44, lz - 0.38);
+      if (!pSofa || !pTable) return;
+      const s = pSofa.scale;
+
+      // Plush Red & Gold Majlis Sofa
+      ctx.fillStyle = '#7f1d1d';
+      ctx.fillRect(pSofa.x - s * 0.72, pSofa.y - s * 0.34, s * 1.44, s * 0.54);
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.5;
+      ctx.strokeRect(pSofa.x - s * 0.72, pSofa.y - s * 0.34, s * 1.44, s * 0.54);
+      // Sofa seat cushions
+      ctx.fillStyle = '#991b1b';
+      ctx.fillRect(pSofa.x - s * 0.68, pSofa.y + s * 0.02, s * 1.36, s * 0.24);
+
+      // 2 Reindeer Sitting on Sofa Watching the Dance & Drinking!
+      const bob = Math.sin(t * 3.4 * danceSpeedMult) * s * 0.025;
+      const toastLift = (reindeerToast > 0 ? Math.sin(reindeerToast * Math.PI) : 0) * s * 0.18;
+
+      for (let i = 0; i < 2; i++) {
+        const rx = pSofa.x + (i === 0 ? -s * 0.32 : s * 0.30);
+        const ry = pSofa.y - s * 0.14 + (i === 0 ? bob : -bob);
+        // Body
+        ctx.fillStyle = i === 0 ? '#78350f' : '#92400e';
+        ctx.beginPath(); ctx.ellipse(rx, ry + s * 0.18, s * 0.18, s * 0.22, 0, 0, 6.28); ctx.fill();
+        // Head
+        ctx.beginPath(); ctx.ellipse(rx, ry - s * 0.08, s * 0.13, s * 0.11, 0, 0, 6.28); ctx.fill();
+        // Antlers
+        ctx.strokeStyle = '#d6d3d1'; ctx.lineWidth = Math.max(1.5, s * 0.022);
+        ctx.beginPath();
+        ctx.moveTo(rx - s * 0.06, ry - s * 0.16); ctx.lineTo(rx - s * 0.16, ry - s * 0.34);
+        ctx.moveTo(rx + s * 0.06, ry - s * 0.16); ctx.lineTo(rx + s * 0.16, ry - s * 0.34);
+        ctx.stroke();
+        // Rudolph Red Nose on first reindeer!
+        ctx.fillStyle = i === 0 ? '#ef4444' : '#1c1917';
+        ctx.beginPath(); ctx.arc(rx - s * 0.04, ry - s * 0.06, s * 0.032, 0, 6.28); ctx.fill();
+        // Hoof holding Wine/Cocktail Glass (raises on toast!)
+        const gx = rx + (i === 0 ? s * 0.16 : -s * 0.16);
+        const gy = ry + s * 0.06 - toastLift;
+        ctx.fillStyle = 'rgba(254, 240, 138, 0.85)';
+        ctx.beginPath(); ctx.moveTo(gx - s * 0.04, gy - s * 0.06); ctx.lineTo(gx + s * 0.04, gy - s * 0.06); ctx.lineTo(gx, gy + s * 0.02); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#fde047'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(gx, gy + s * 0.02); ctx.lineTo(gx, gy + s * 0.08); ctx.stroke();
+      }
+
+      // Low Persian Table in front with Bottle & Glasses
+      const ts = pTable.scale;
+      ctx.fillStyle = '#451a03';
+      ctx.beginPath(); ctx.ellipse(pTable.x, pTable.y, ts * 0.56, ts * 0.18, 0, 0, 6.28); ctx.fill();
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.4; ctx.stroke();
+      // Bottle on table
+      ctx.fillStyle = '#15803d';
+      ctx.fillRect(pTable.x - ts * 0.04, pTable.y - ts * 0.24, ts * 0.08, ts * 0.22);
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillRect(pTable.x - ts * 0.025, pTable.y - ts * 0.30, ts * 0.05, ts * 0.06);
+    }
+
+    // =========================================================================
+    // 6. ULTRA-VOLUPTUOUS DANCER WITH NATURAL SPRING/BOUNCE VOLUME PHYSICS
     // =========================================================================
     function drawRealisticDancer(t, isReflection) {
       const f = isReflection ? -1 : 1;
@@ -488,14 +726,19 @@
       const wVeil   = Math.max(0, 1 - Math.abs(choreo - 2.5) * 1.1);
       const wDrop   = Math.max(0, 1 - Math.abs(choreo - 3.5) * 1.1);
 
-      const shimmy = Math.sin(t * 32 * danceSpeedMult) * (0.012 + wShimmy * 0.016 + beatEnergy * 0.02) * danceSpeedMult;
-      const hipX = Math.sin(phase) * (0.17 + wMaya * 0.05) + shimmy;
-      const hipY = 1.00 + Math.sin(phase * 2) * (0.04 + wDrop * 0.035) - beatEnergy * wDrop * 0.03;
-      const chestX = -Math.sin(phase) * 0.065 + Math.cos(phase * 0.5) * 0.02;
-      const chestY = 1.45 + Math.cos(phase * 2) * 0.024 + wShimmy * Math.sin(t * 24) * 0.008;
+      const shimmy = Math.sin(t * 32 * danceSpeedMult) * (0.015 + wShimmy * 0.018 + beatEnergy * 0.022) * danceSpeedMult;
+      const hipX = Math.sin(phase) * (0.19 + wMaya * 0.055) + shimmy;
+      const hipY = 1.00 + Math.sin(phase * 2) * (0.045 + wDrop * 0.038) - beatEnergy * wDrop * 0.035;
+      const chestX = -Math.sin(phase) * 0.068 + Math.cos(phase * 0.5) * 0.02;
+      const chestY = 1.45 + Math.cos(phase * 2) * 0.028 + wShimmy * Math.sin(t * 24) * 0.01;
       const headX = chestX * 0.55 + Math.sin(phase * 0.5) * 0.035;
       const headY = 1.79 + Math.sin(phase) * 0.01;
       const headTilt = Math.sin(phase * 0.5) * 0.08;
+
+      // Secondary Volume Bounce Physics (delayed spring response to hip/beat motion!)
+      const bustBounceY = Math.sin(phase * 2 - 0.65) * 0.018 + Math.sin(t * 28 * danceSpeedMult) * (0.008 + beatEnergy * 0.014);
+      const bustBounceX = Math.cos(phase - 0.5) * 0.012;
+      const hipBounce   = Math.sin(phase * 2 - 0.5) * 0.022 + beatEnergy * 0.018;
 
       const shLX = chestX - 0.185, shLY = chestY + 0.06;
       const shRX = chestX + 0.185, shRY = chestY + 0.06;
@@ -515,8 +758,8 @@
       const pChest = pt(chestX, chestY, 0);
       const pWaist = pt((chestX + hipX) * 0.5, 1.24, 0);
       const pHip = pt(hipX, hipY, 0);
-      const pKneeL = pt(-0.15 + hipX * 0.45, 0.52, 0.06);
-      const pKneeR = pt(0.15 + hipX * 0.45, 0.52, -0.04);
+      const pKneeL = pt(-0.16 + hipX * 0.45, 0.52, 0.06);
+      const pKneeR = pt(0.16 + hipX * 0.45, 0.52, -0.04);
       const pFootL = pt(-0.15, 0.02, 0.05);
       const pFootR = pt(0.15, 0.02, -0.04);
       if (!pHead || !pChest || !pWaist || !pHip || !pFootL || !pFootR) return;
@@ -545,37 +788,34 @@
       const hairLag = Math.sin(phase - 0.5) * s * 0.05;
       ctx.beginPath();
       ctx.moveTo(pHead.x - s * 0.13, pHead.y);
-      ctx.bezierCurveTo(pHead.x - s * 0.24 + hairLag, pChest.y, pChest.x - s * 0.22 + hairLag, pWaist.y - f * s * 0.05, pChest.x + hairLag, pWaist.y - f * s * 0.02);
-      ctx.bezierCurveTo(pChest.x + s * 0.22 + hairLag, pWaist.y - f * s * 0.05, pHead.x + s * 0.24 + hairLag, pChest.y, pHead.x + s * 0.13, pHead.y);
+      ctx.bezierCurveTo(pHead.x - s * 0.25 + hairLag, pChest.y, pChest.x - s * 0.23 + hairLag, pWaist.y - f * s * 0.05, pChest.x + hairLag, pWaist.y - f * s * 0.02);
+      ctx.bezierCurveTo(pChest.x + s * 0.23 + hairLag, pWaist.y - f * s * 0.05, pHead.x + s * 0.25 + hairLag, pChest.y, pHead.x + s * 0.13, pHead.y);
       ctx.closePath();
-      ctx.fillStyle = '#1b0a17';
-      ctx.fill();
+      ctx.fillStyle = '#1b0a17'; ctx.fill();
 
-      // Warm Olive-Bronze Skin Gradient (1 gradient reused for body)
-      const skinGrad = ctx.createLinearGradient(pChest.x - s * 0.22, pHead.y, pChest.x + s * 0.22, pFootL.y);
-      skinGrad.addColorStop(0, '#f3c59c');
-      skinGrad.addColorStop(0.35, '#dfa070');
-      skinGrad.addColorStop(0.7, '#c57e4e');
-      skinGrad.addColorStop(1, '#8c4f2b');
+      const skinGrad = ctx.createLinearGradient(pChest.x - s * 0.25, pHead.y, pChest.x + s * 0.25, pFootL.y);
+      skinGrad.addColorStop(0, '#f3c59c'); skinGrad.addColorStop(0.35, '#dfa070');
+      skinGrad.addColorStop(0.7, '#c57e4e'); skinGrad.addColorStop(1, '#8c4f2b');
 
-      // 3. Sculpted Legs
+      // 3. Fuller Voluptuous Legs & Thighs
       ctx.fillStyle = skinGrad;
+      const hipW = 0.275 + hipBounce * 0.4;
       ctx.beginPath();
-      ctx.moveTo(pHip.x - s * 0.22, pHip.y);
-      ctx.quadraticCurveTo(pHip.x - s * 0.24, (pHip.y + pKneeL.y) * 0.5, pKneeL.x - s * 0.075, pKneeL.y);
-      ctx.quadraticCurveTo(pKneeL.x - s * 0.08, (pKneeL.y + pFootL.y) * 0.5, pFootL.x - s * 0.035, pFootL.y);
+      ctx.moveTo(pHip.x - s * hipW, pHip.y);
+      ctx.quadraticCurveTo(pHip.x - s * (hipW + 0.03), (pHip.y + pKneeL.y) * 0.48, pKneeL.x - s * 0.082, pKneeL.y);
+      ctx.quadraticCurveTo(pKneeL.x - s * 0.085, (pKneeL.y + pFootL.y) * 0.5, pFootL.x - s * 0.035, pFootL.y);
       ctx.lineTo(pFootL.x + s * 0.035, pFootL.y);
-      ctx.quadraticCurveTo(pKneeL.x + s * 0.06, (pKneeL.y + pFootL.y) * 0.5, pKneeL.x + s * 0.065, pKneeL.y);
-      ctx.quadraticCurveTo(pHip.x - s * 0.02, (pHip.y + pKneeL.y) * 0.5, pHip.x - s * 0.01, pHip.y + f * s * 0.08);
+      ctx.quadraticCurveTo(pKneeL.x + s * 0.065, (pKneeL.y + pFootL.y) * 0.5, pKneeL.x + s * 0.07, pKneeL.y);
+      ctx.quadraticCurveTo(pHip.x - s * 0.015, (pHip.y + pKneeL.y) * 0.5, pHip.x - s * 0.01, pHip.y + f * s * 0.09);
       ctx.closePath(); ctx.fill();
 
       ctx.beginPath();
-      ctx.moveTo(pHip.x + s * 0.22, pHip.y);
-      ctx.quadraticCurveTo(pHip.x + s * 0.24, (pHip.y + pKneeR.y) * 0.5, pKneeR.x + s * 0.075, pKneeR.y);
-      ctx.quadraticCurveTo(pKneeR.x + s * 0.08, (pKneeR.y + pFootR.y) * 0.5, pFootR.x + s * 0.035, pFootR.y);
+      ctx.moveTo(pHip.x + s * hipW, pHip.y);
+      ctx.quadraticCurveTo(pHip.x + s * (hipW + 0.03), (pHip.y + pKneeR.y) * 0.48, pKneeR.x + s * 0.082, pKneeR.y);
+      ctx.quadraticCurveTo(pKneeR.x + s * 0.085, (pKneeR.y + pFootR.y) * 0.5, pFootR.x + s * 0.035, pFootR.y);
       ctx.lineTo(pFootR.x - s * 0.035, pFootR.y);
-      ctx.quadraticCurveTo(pKneeR.x - s * 0.06, (pKneeR.y + pFootR.y) * 0.5, pKneeR.x - s * 0.065, pKneeR.y);
-      ctx.quadraticCurveTo(pHip.x + s * 0.02, (pHip.y + pKneeR.y) * 0.5, pHip.x + s * 0.01, pHip.y + f * s * 0.08);
+      ctx.quadraticCurveTo(pKneeR.x - s * 0.065, (pKneeR.y + pFootR.y) * 0.5, pKneeR.x - s * 0.07, pKneeR.y);
+      ctx.quadraticCurveTo(pHip.x + s * 0.015, (pHip.y + pKneeR.y) * 0.5, pHip.x + s * 0.01, pHip.y + f * s * 0.09);
       ctx.closePath(); ctx.fill();
 
       // Golden Anklets
@@ -587,25 +827,25 @@
 
       // 4. Sheer Draped Silk Skirt with High Slit
       ctx.beginPath();
-      ctx.moveTo(pHip.x - s * 0.24, pHip.y + f * s * 0.02);
-      ctx.quadraticCurveTo(pHip.x - s * 0.38 + hipX * s * 0.3, (pHip.y + pFootL.y) * 0.5, pFootL.x - s * 0.28, pFootL.y);
+      ctx.moveTo(pHip.x - s * hipW, pHip.y + f * s * 0.02);
+      ctx.quadraticCurveTo(pHip.x - s * 0.42 + hipX * s * 0.3, (pHip.y + pFootL.y) * 0.5, pFootL.x - s * 0.28, pFootL.y);
       ctx.lineTo(pFootL.x - s * 0.02, pFootL.y - f * s * 0.04);
       ctx.quadraticCurveTo(pHip.x + s * 0.06, pHip.y + f * s * 0.22, pFootR.x + s * 0.12, pFootR.y);
       ctx.lineTo(pFootR.x + s * 0.32, pFootR.y);
-      ctx.quadraticCurveTo(pHip.x + s * 0.40 + hipX * s * 0.3, (pHip.y + pFootR.y) * 0.5, pHip.x + s * 0.24, pHip.y + f * s * 0.02);
+      ctx.quadraticCurveTo(pHip.x + s * 0.42 + hipX * s * 0.3, (pHip.y + pFootR.y) * 0.5, pHip.x + s * hipW, pHip.y + f * s * 0.02);
       ctx.closePath();
       ctx.fillStyle = 'rgba(159, 18, 57, 0.36)'; ctx.fill();
       ctx.strokeStyle = 'rgba(251, 191, 36, 0.42)'; ctx.lineWidth = 1; ctx.stroke();
 
-      // 5. Hourglass Voluptuous Torso
+      // 5. Extra-Voluptuous Hourglass Torso (Narrow Waist + Full Rounded Hips)
       ctx.beginPath();
       ctx.moveTo(pNeck.x - s * 0.055, pNeck.y);
-      ctx.quadraticCurveTo(pChest.x - s * 0.19, pChest.y - f * s * 0.06, pChest.x - s * 0.18, pChest.y + f * s * 0.06);
-      ctx.bezierCurveTo(pChest.x - s * 0.16, pChest.y + f * s * 0.15, pWaist.x - s * 0.115, pWaist.y - f * s * 0.05, pWaist.x - s * 0.115, pWaist.y);
-      ctx.bezierCurveTo(pWaist.x - s * 0.12, pWaist.y + f * s * 0.08, pHip.x - s * 0.25, pHip.y - f * s * 0.06, pHip.x - s * 0.23, pHip.y + f * s * 0.06);
-      ctx.quadraticCurveTo(pHip.x, pHip.y + f * s * 0.16, pHip.x + s * 0.23, pHip.y + f * s * 0.06);
-      ctx.bezierCurveTo(pHip.x + s * 0.25, pHip.y - f * s * 0.06, pWaist.x + s * 0.12, pWaist.y + f * s * 0.08, pWaist.x + s * 0.115, pWaist.y);
-      ctx.bezierCurveTo(pWaist.x + s * 0.115, pWaist.y - f * s * 0.05, pChest.x + s * 0.16, pChest.y + f * s * 0.15, pChest.x + s * 0.18, pChest.y + f * s * 0.06);
+      ctx.quadraticCurveTo(pChest.x - s * 0.19, pChest.y - f * s * 0.06, pChest.x - s * 0.19, pChest.y + f * s * 0.06);
+      ctx.bezierCurveTo(pChest.x - s * 0.17, pChest.y + f * s * 0.16, pWaist.x - s * 0.102, pWaist.y - f * s * 0.05, pWaist.x - s * 0.102, pWaist.y);
+      ctx.bezierCurveTo(pWaist.x - s * 0.11, pWaist.y + f * s * 0.07, pHip.x - s * (hipW + 0.03), pHip.y - f * s * 0.07, pHip.x - s * hipW, pHip.y + f * s * 0.06);
+      ctx.quadraticCurveTo(pHip.x, pHip.y + f * s * 0.18, pHip.x + s * hipW, pHip.y + f * s * 0.06);
+      ctx.bezierCurveTo(pHip.x + s * (hipW + 0.03), pHip.y - f * s * 0.07, pWaist.x + s * 0.11, pWaist.y + f * s * 0.07, pWaist.x + s * 0.102, pWaist.y);
+      ctx.bezierCurveTo(pWaist.x + s * 0.102, pWaist.y - f * s * 0.05, pChest.x + s * 0.17, pChest.y + f * s * 0.16, pChest.x + s * 0.19, pChest.y + f * s * 0.06);
       ctx.quadraticCurveTo(pChest.x + s * 0.19, pChest.y - f * s * 0.06, pNeck.x + s * 0.055, pNeck.y);
       ctx.closePath();
       ctx.fillStyle = skinGrad; ctx.fill();
@@ -614,30 +854,37 @@
       ctx.fillStyle = 'rgba(120, 53, 15, 0.45)';
       ctx.beginPath(); ctx.ellipse(pWaist.x, pWaist.y + f * s * 0.045, s * 0.009, s * 0.015, 0, 0, 6.28); ctx.fill();
 
-      // 6. Embroidered Velvet & Gold Bikini Top
+      // 6. Voluptuous Bouncing Bust & Embroidered Bikini Top
+      const bx = bustBounceX * s, by = bustBounceY * s * f;
       ctx.fillStyle = '#9f1239'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = Math.max(1.2, s * 0.014);
       ctx.beginPath();
-      ctx.moveTo(pChest.x - s * 0.09, pChest.y); ctx.lineTo(pNeck.x - s * 0.045, pNeck.y);
-      ctx.moveTo(pChest.x + s * 0.09, pChest.y); ctx.lineTo(pNeck.x + s * 0.045, pNeck.y);
+      ctx.moveTo(pChest.x - s * 0.095 + bx, pChest.y + by); ctx.lineTo(pNeck.x - s * 0.045, pNeck.y);
+      ctx.moveTo(pChest.x + s * 0.095 + bx, pChest.y + by); ctx.lineTo(pNeck.x + s * 0.045, pNeck.y);
       ctx.stroke();
-      ctx.beginPath(); ctx.ellipse(pChest.x - s * 0.095, pChest.y + f * s * 0.055, s * 0.098, s * 0.078, 0.18, 0, 6.28); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.ellipse(pChest.x + s * 0.095, pChest.y + f * s * 0.055, s * 0.098, s * 0.078, -0.18, 0, 6.28); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.arc(pChest.x, pChest.y + f * s * 0.06, Math.max(2.2, s * 0.022), 0, 6.28); ctx.fillStyle = '#fde047'; ctx.fill();
+
+      // Fuller sculpted cups with organic bounce!
+      ctx.beginPath(); ctx.ellipse(pChest.x - s * 0.105 + bx, pChest.y + f * s * 0.062 + by, s * 0.118, s * 0.095, 0.16, 0, 6.28); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(pChest.x + s * 0.105 + bx, pChest.y + f * s * 0.062 + by, s * 0.118, s * 0.095, -0.16, 0, 6.28); ctx.fill(); ctx.stroke();
+      // Subtle highlight on upper bust
+      ctx.fillStyle = 'rgba(254, 240, 138, 0.22)';
+      ctx.beginPath(); ctx.ellipse(pChest.x - s * 0.105 + bx, pChest.y + f * s * 0.035 + by, s * 0.05, s * 0.022, 0.16, 0, 6.28); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(pChest.x + s * 0.105 + bx, pChest.y + f * s * 0.035 + by, s * 0.05, s * 0.022, -0.16, 0, 6.28); ctx.fill();
+      ctx.beginPath(); ctx.arc(pChest.x + bx, pChest.y + f * s * 0.065 + by, Math.max(2.2, s * 0.024), 0, 6.28); ctx.fillStyle = '#fde047'; ctx.fill();
 
       // 7. Bikini Bottom & 15 Swinging Gold Coins
       ctx.beginPath();
-      ctx.moveTo(pHip.x - s * 0.24, pHip.y - f * s * 0.03);
-      ctx.quadraticCurveTo(pHip.x, pHip.y + f * s * 0.07, pHip.x + s * 0.24, pHip.y - f * s * 0.03);
-      ctx.lineTo(pHip.x + s * 0.20, pHip.y + f * s * 0.09);
-      ctx.quadraticCurveTo(pHip.x, pHip.y + f * s * 0.21, pHip.x - s * 0.20, pHip.y + f * s * 0.09);
+      ctx.moveTo(pHip.x - s * hipW, pHip.y - f * s * 0.03);
+      ctx.quadraticCurveTo(pHip.x, pHip.y + f * s * 0.08, pHip.x + s * hipW, pHip.y - f * s * 0.03);
+      ctx.lineTo(pHip.x + s * (hipW - 0.04), pHip.y + f * s * 0.10);
+      ctx.quadraticCurveTo(pHip.x, pHip.y + f * s * 0.23, pHip.x - s * (hipW - 0.04), pHip.y + f * s * 0.10);
       ctx.closePath();
       ctx.fillStyle = '#881337'; ctx.fill(); ctx.stroke();
 
       const coinR = Math.max(1.8, s * 0.017);
       for (let i = -7; i <= 7; i++) {
         const u = i / 7;
-        const cx = pHip.x + u * s * 0.23;
-        const cy = pHip.y + f * (s * 0.07 + Math.cos(u * 1.4) * s * 0.075 + Math.sin(t * 24 + i * 0.7) * s * 0.009);
+        const cx = pHip.x + u * s * (hipW - 0.01);
+        const cy = pHip.y + f * (s * 0.075 + Math.cos(u * 1.4) * s * 0.08 + Math.sin(t * 24 + i * 0.7) * s * 0.011);
         ctx.fillStyle = (i + Math.floor(t * 12)) % 2 === 0 ? '#fef08a' : '#d97706';
         ctx.beginPath(); ctx.arc(cx, cy, coinR, 0, 6.28); ctx.fill();
       }
@@ -674,16 +921,13 @@
         ctx.moveTo(-hr * 0.52, -hr * 0.22); ctx.quadraticCurveTo(-hr * 0.30, -hr * 0.34, -hr * 0.12, -hr * 0.20);
         ctx.moveTo(hr * 0.52, -hr * 0.22); ctx.quadraticCurveTo(hr * 0.30, -hr * 0.34, hr * 0.12, -hr * 0.20);
         ctx.stroke();
-
         for (let side = -1; side <= 1; side += 2) {
           const ex = side * hr * 0.32, ey = -hr * 0.06;
           ctx.fillStyle = '#fff7ed';
           ctx.beginPath(); ctx.ellipse(ex, ey, hr * 0.17, hr * 0.095 * blink, 0, 0, 6.28); ctx.fill();
           if (blink > 0.3) {
-            ctx.fillStyle = '#29150c';
-            ctx.beginPath(); ctx.arc(ex, ey, hr * 0.075, 0, 6.28); ctx.fill();
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath(); ctx.arc(ex + hr * 0.025, ey - hr * 0.025, hr * 0.024, 0, 6.28); ctx.fill();
+            ctx.fillStyle = '#29150c'; ctx.beginPath(); ctx.arc(ex, ey, hr * 0.075, 0, 6.28); ctx.fill();
+            ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(ex + hr * 0.025, ey - hr * 0.025, hr * 0.024, 0, 6.28); ctx.fill();
           }
           ctx.strokeStyle = '#12050c'; ctx.lineWidth = Math.max(1, hr * 0.065);
           ctx.beginPath(); ctx.moveTo(ex - hr * 0.18, ey); ctx.quadraticCurveTo(ex, ey - hr * 0.12 * blink, ex + hr * 0.20, ey - hr * 0.02); ctx.stroke();
@@ -705,7 +949,7 @@
     }
 
     // =========================================================================
-    // 6. MAIN 60FPS RENDER LOOP (ZERO-JANK, MOBILE-OPTIMIZED)
+    // 7. MAIN 60FPS RENDER LOOP
     // =========================================================================
     let startTime = performance.now();
     let camOrbitStart = null;
@@ -714,20 +958,17 @@
       const t = (now - startTime) * 0.001;
       const ct = camOrbitStart ? Math.max(0, (now - camOrbitStart) * 0.001 - 1.2) : 0;
       beatEnergy *= 0.88;
+      if (santaThrow > 0) santaThrow = Math.max(0, santaThrow - 0.032);
+      if (reindeerToast > 0) reindeerToast = Math.max(0, reindeerToast - 0.025);
 
-      // 3D Camera Navigation (starts dead-center facing main stage)
       if (camMode === 'auto') {
-        cam.targetYaw = Math.sin(ct * 0.25) * 0.46;
-        cam.targetPitch = -0.04 + Math.sin(ct * 0.38) * 0.06;
-        cam.targetDist = 4.65 - Math.sin(ct * 0.20) * 1.05;
+        cam.targetYaw = Math.sin(ct * 0.24) * 0.44;
+        cam.targetPitch = -0.04 + Math.sin(ct * 0.36) * 0.06;
+        cam.targetDist = 4.75 - Math.sin(ct * 0.19) * 0.95;
       } else if (camMode === 'close') {
-        cam.targetYaw = Math.sin(ct * 0.32) * 0.22;
-        cam.targetPitch = 0.02;
-        cam.targetDist = 3.25;
+        cam.targetYaw = Math.sin(ct * 0.32) * 0.22; cam.targetPitch = 0.02; cam.targetDist = 3.25;
       } else if (camMode === 'palace') {
-        cam.targetYaw = Math.sin(ct * 0.18) * 0.62;
-        cam.targetPitch = -0.10;
-        cam.targetDist = 6.5;
+        cam.targetYaw = Math.sin(ct * 0.18) * 0.62; cam.targetPitch = -0.10; cam.targetDist = 6.5;
       }
 
       cam.yaw += (cam.targetYaw - cam.yaw) * 0.05;
@@ -735,102 +976,66 @@
       cam.dist += (cam.targetDist - cam.dist) * 0.05;
       camCY = Math.cos(cam.yaw); camSY = Math.sin(cam.yaw);
       camCP = Math.cos(cam.pitch); camSP = Math.sin(cam.pitch);
-      cam.x = camSY * cam.dist;
-      cam.z = -camCY * cam.dist;
-      cam.y = 1.42 - camSP * cam.dist * 0.52;
+      cam.x = camSY * cam.dist; cam.z = -camCY * cam.dist; cam.y = 1.42 - camSP * cam.dist * 0.52;
 
-      // 1. Cached Sky Gradient
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, W, H);
+      // 1. Sky
+      ctx.fillStyle = skyGrad; ctx.fillRect(0, 0, W, H);
 
-      // 2. Stars & Pre-rendered Glowing Moon Sprite
+      // 2. Stars & Moon
       ctx.fillStyle = 'rgba(254, 243, 199, 0.72)';
       for (let i = 0; i < stars.length; i++) {
         const st = stars[i], p = project(st.x, st.y, st.z);
         if (p) ctx.fillRect(p.x, p.y, st.r, st.r);
       }
       const pMoon = project(2.6, 5.2, 11.5);
-      if (pMoon) {
-        const mr = pMoon.scale * 1.8;
-        ctx.drawImage(sprMoon, pMoon.x - mr, pMoon.y - mr, mr * 2, mr * 2);
-      }
+      if (pMoon) { const mr = pMoon.scale * 1.8; ctx.drawImage(sprMoon, pMoon.x - mr, pMoon.y - mr, mr * 2, mr * 2); }
 
-      // 3. Marble Floor Grid (Batched in 1 stroke call!)
-      ctx.strokeStyle = `rgba(217, 160, 74, ${0.13 + beatEnergy * 0.06})`;
-      ctx.lineWidth = 1;
+      // 3. Marble Floor Grid + Persian Carpet
+      ctx.strokeStyle = `rgba(217, 160, 74, ${0.13 + beatEnergy * 0.06})`; ctx.lineWidth = 1;
       ctx.beginPath();
-      for (let gx = -5; gx <= 5; gx++) {
-        const a = project(gx, 0, -2.5), b = project(gx, 0, 7.5);
-        if (a && b) { ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); }
-      }
-      for (let gz = -2; gz <= 7; gz++) {
-        const a = project(-5, 0, gz), b = project(5, 0, gz);
-        if (a && b) { ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); }
-      }
+      for (let gx = -5; gx <= 5; gx++) { const a = project(gx, 0, -2.5), b = project(gx, 0, 7.5); if (a && b) { ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); } }
+      for (let gz = -2; gz <= 7; gz++) { const a = project(-5, 0, gz), b = project(5, 0, gz); if (a && b) { ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); } }
       ctx.stroke();
 
-      // Concentric Persian Carpet
       for (let idx = 0; idx < 3; idx++) {
         const rad = rugRadii[idx];
         ctx.beginPath();
-        for (let i = 0; i <= 24; i++) {
-          const p = project(rugCos[i] * rad, 0.01, rugSin[i] * rad);
-          if (p) i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
-        }
-        ctx.closePath();
-        ctx.fillStyle = rugFills[idx]; ctx.strokeStyle = rugStrokes[idx];
-        ctx.lineWidth = idx === 0 ? 2 : 1.2;
-        ctx.fill(); ctx.stroke();
+        for (let i = 0; i <= 24; i++) { const p = project(rugCos[i] * rad, 0.01, rugSin[i] * rad); if (p) i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y); }
+        ctx.closePath(); ctx.fillStyle = rugFills[idx]; ctx.strokeStyle = rugStrokes[idx];
+        ctx.lineWidth = idx === 0 ? 2 : 1.2; ctx.fill(); ctx.stroke();
       }
 
-      // 4. 3D Persian Pointed Archways, Columns & Silk Swags
+      // 4. Persian Arches & Columns
       for (let r = archRows.length - 1; r >= 0; r--) {
         const row = archRows[r];
         const lBot = project(-row.xSpan, 0, row.z), lTop = project(-row.xSpan, 4.1, row.z);
         const rBot = project(row.xSpan, 0, row.z),  rTop = project(row.xSpan, 4.1, row.z);
         const apex = project(0, 5.15, row.z);
-
         if (lTop && rTop && apex) {
-          ctx.strokeStyle = 'rgba(217, 160, 74, 0.55)';
-          ctx.lineWidth = Math.max(2, lTop.scale * 0.08);
-          ctx.beginPath();
-          ctx.moveTo(lTop.x, lTop.y);
+          ctx.strokeStyle = 'rgba(217, 160, 74, 0.55)'; ctx.lineWidth = Math.max(2, lTop.scale * 0.08);
+          ctx.beginPath(); ctx.moveTo(lTop.x, lTop.y);
           ctx.quadraticCurveTo((lTop.x + apex.x) * 0.5, lTop.y - lTop.scale * 0.45, apex.x, apex.y);
-          ctx.quadraticCurveTo((rTop.x + apex.x) * 0.5, rTop.y - rTop.scale * 0.45, rTop.x, rTop.y);
-          ctx.stroke();
-
-          ctx.strokeStyle = 'rgba(136, 19, 55, 0.52)';
-          ctx.lineWidth = Math.max(3, lTop.scale * 0.14);
-          ctx.beginPath();
-          ctx.moveTo(lTop.x, lTop.y);
-          ctx.quadraticCurveTo(apex.x, lTop.y + lTop.scale * 0.42, rTop.x, rTop.y);
-          ctx.stroke();
+          ctx.quadraticCurveTo((rTop.x + apex.x) * 0.5, rTop.y - rTop.scale * 0.45, rTop.x, rTop.y); ctx.stroke();
+          ctx.strokeStyle = 'rgba(136, 19, 55, 0.52)'; ctx.lineWidth = Math.max(3, lTop.scale * 0.14);
+          ctx.beginPath(); ctx.moveTo(lTop.x, lTop.y); ctx.quadraticCurveTo(apex.x, lTop.y + lTop.scale * 0.42, rTop.x, rTop.y); ctx.stroke();
         }
-
         for (let side = 0; side < 2; side++) {
           const bot = side === 0 ? lBot : rBot, top = side === 0 ? lTop : rTop;
           if (!bot || !top) continue;
           const w = bot.scale * 0.34;
-          ctx.fillStyle = '#4c2832';
-          ctx.fillRect(top.x - w * 0.5, top.y, w, bot.y - top.y);
-          ctx.fillStyle = '#784840';
-          ctx.fillRect(top.x - w * 0.15, top.y, w * 0.35, bot.y - top.y);
+          ctx.fillStyle = '#4c2832'; ctx.fillRect(top.x - w * 0.5, top.y, w, bot.y - top.y);
+          ctx.fillStyle = '#784840'; ctx.fillRect(top.x - w * 0.15, top.y, w * 0.35, bot.y - top.y);
           ctx.fillStyle = '#b45309';
           ctx.fillRect(top.x - w * 0.65, top.y, w * 1.3, w * 0.38);
           ctx.fillRect(bot.x - w * 0.65, bot.y - w * 0.38, w * 1.3, w * 0.38);
         }
       }
 
-      // 5. Majlis Cushions
-      ctx.strokeStyle = 'rgba(251, 191, 36, 0.5)'; ctx.lineWidth = 1.2;
-      for (let i = 0; i < cushions.length; i++) {
-        const c = cushions[i], p = project(c.x, 0.16, c.z);
-        if (!p) continue;
-        ctx.fillStyle = c.col;
-        ctx.beginPath(); ctx.ellipse(p.x, p.y, p.scale * 0.36, p.scale * 0.16, 0, 0, 6.28); ctx.fill(); ctx.stroke();
-      }
+      // 5. Christmas Tree + Presents (Left Corner) & Reindeer Lounge (Right Corner)
+      drawChristmasTree3D(t);
+      drawReindeerLounge3D(t);
 
-      // 6. Glowing Brass Fire Braziers (Sprite-based!)
+      // 6. Fire Braziers
       for (let i = 0; i < braziers.length; i++) {
         const b = braziers[i], base = project(b.x, 0, b.z), bowl = project(b.x, 0.72, b.z);
         if (!base || !bowl) continue;
@@ -843,29 +1048,27 @@
         ctx.drawImage(sprFireGlow, bowl.x - fr, bowl.y - fr * 1.25, fr * 2, fr * 2);
       }
 
-      // 7. Lightweight Stage Spotlights
+      // 7. Spotlights
       const pStage = project(0, 0.1, 0);
       if (pStage) {
         for (let dir = -1; dir <= 1; dir += 2) {
           const sway = Math.sin(t * 1.2 * dir) * W * 0.12;
           ctx.fillStyle = dir < 0 ? `rgba(245,158,11,${0.08 + beatEnergy * 0.05})` : `rgba(190,24,93,${0.08 + beatEnergy * 0.06})`;
-          ctx.beginPath();
-          ctx.moveTo(W * 0.5 + dir * W * 0.35, -20);
-          ctx.lineTo(pStage.x + sway - 95, pStage.y + 40);
-          ctx.lineTo(pStage.x + sway + 95, pStage.y + 40);
+          ctx.beginPath(); ctx.moveTo(W * 0.5 + dir * W * 0.35, -20);
+          ctx.lineTo(pStage.x + sway - 95, pStage.y + 40); ctx.lineTo(pStage.x + sway + 95, pStage.y + 40);
           ctx.closePath(); ctx.fill();
         }
       }
 
-      // 8. Mirror Reflection + Realistic Voluptuous Dancer
+      // 8. Mirror Reflection + Voluptuous Dancer + Santa Throwing Coins!
       drawRealisticDancer(t, true);
       drawRealisticDancer(t, false);
+      drawSanta3D(t);
 
-      // 9. Hanging Persian Lanterns (Pre-rendered Glow Sprites!)
+      // 9. Hanging Lanterns
       ctx.strokeStyle = 'rgba(217, 160, 74, 0.55)'; ctx.lineWidth = 1.2;
       for (let i = 0; i < lanterns.length; i++) {
-        const l = lanterns[i];
-        const swayX = l.x + Math.sin(t * 1.5 + l.phase) * 0.11;
+        const l = lanterns[i], swayX = l.x + Math.sin(t * 1.5 + l.phase) * 0.11;
         const pTop = project(l.x, 5.6, l.z), pLan = project(swayX, l.y, l.z);
         if (!pLan) continue;
         if (pTop) { ctx.beginPath(); ctx.moveTo(pTop.x, pTop.y); ctx.lineTo(pLan.x, pLan.y); ctx.stroke(); }
@@ -873,35 +1076,40 @@
         ctx.drawImage(l.spr, pLan.x - r, pLan.y - r, r * 2, r * 2);
       }
 
-      // 10. 3D Particles
+      // 10. 3D Falling Snowflakes
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+      for (let i = 0; i < snowflakes.length; i++) {
+        const sf = snowflakes[i];
+        sf.y -= sf.vy;
+        sf.x += Math.sin(t * 1.4 + sf.phase) * 0.005;
+        if (sf.y < 0.02) { sf.y = 5.0; sf.x = (Math.random() - 0.5) * 9; }
+        const ps = project(sf.x, sf.y, sf.z);
+        if (ps) {
+          const r = Math.max(1.2, sf.sz * ps.scale);
+          ctx.fillRect(ps.x, ps.y, r, r);
+        }
+      }
+
+      // 11. 3D Coins & Rose Petals
       for (let i = particles3D.length - 1; i >= 0; i--) {
         const p = particles3D[i];
         p.x += p.vx; p.y += p.vy; p.z += p.vz;
         if (p.type === 1) {
-          p.vy -= 0.0055;
+          p.vy -= 0.0048;
           if (p.y < 0.04) { p.y = 0.04; p.vy *= -0.45; p.vx *= 0.7; p.vz *= 0.7; }
           p.rot += p.vrot; p.life -= p.decay;
-        } else if (p.type === 2) {
-          p.x += Math.sin(t * 3 + i) * 0.008; p.rot += p.vrot; p.life -= p.decay;
         } else {
-          if (p.y > 4.6) p.y = 0.1;
+          p.x += Math.sin(t * 3 + i) * 0.008; p.rot += p.vrot; p.life -= p.decay;
         }
         const pr = project(p.x, p.y, p.z);
         if (pr && p.life > 0) {
-          const sz = Math.max(1.5, p.size * pr.scale);
-          if (p.type === 0) {
-            ctx.fillStyle = 'rgba(254, 243, 199, 0.42)';
-            ctx.fillRect(pr.x, pr.y, sz, sz);
-          } else if (p.type === 1) {
-            ctx.fillStyle = '#f59e0b';
-            ctx.beginPath();
-            ctx.ellipse(pr.x, pr.y, sz * Math.max(0.22, Math.abs(Math.cos(p.rot))), sz, 0, 0, 6.28);
-            ctx.fill();
+          const sz = Math.max(1.8, p.size * pr.scale);
+          if (p.type === 1) {
+            ctx.fillStyle = '#fbbf24';
+            ctx.beginPath(); ctx.ellipse(pr.x, pr.y, sz * Math.max(0.22, Math.abs(Math.cos(p.rot))), sz, 0, 0, 6.28); ctx.fill();
           } else {
             ctx.fillStyle = '#be123c';
-            ctx.beginPath();
-            ctx.ellipse(pr.x, pr.y, sz, sz * 0.55, p.rot, 0, 6.28);
-            ctx.fill();
+            ctx.beginPath(); ctx.ellipse(pr.x, pr.y, sz, sz * 0.55, p.rot, 0, 6.28); ctx.fill();
           }
         }
         if (p.life <= 0) particles3D.splice(i, 1);
@@ -912,7 +1120,7 @@
     requestAnimationFrame(render);
 
     // =========================================================================
-    // 7. CAMERA DRAG & UI EVENTS
+    // 8. CAMERA DRAG & UI EVENTS
     // =========================================================================
     function onPointerDown(e) {
       isDragging = true;
@@ -945,18 +1153,18 @@
       document.getElementById('introBox').style.transform = 'scale(0.9)';
       document.getElementById('curtainLeft').classList.add('curtain-left-open');
       document.getElementById('curtainRight').classList.add('curtain-right-open');
-      ['topHud', 'titleBanner', 'bottomHud'].forEach((id) => {
+      ['topStack', 'bottomHud'].forEach((id) => {
         document.getElementById(id).classList.remove('opacity-0');
         document.getElementById(id).classList.add('opacity-100');
       });
       startMusic();
-      spawn3DCoins(24);
+      spawnSantaCoins(24);
       spawn3DPetals(20);
       setTimeout(() => document.getElementById('introOverlay').remove(), 1150);
     });
 
     document.getElementById('musicToggle').addEventListener('click', () => isPlaying ? stopMusic() : startMusic());
-    document.getElementById('coinsBtn').addEventListener('click', () => { initAudio(); playZill(audioCtx.currentTime, 0.14); spawn3DCoins(22); });
+    document.getElementById('coinsBtn').addEventListener('click', () => { initAudio(); playZill(audioCtx.currentTime, 0.14); spawnSantaCoins(22); });
     document.getElementById('petalsBtn').addEventListener('click', () => {
       initAudio(); playSantur(persianScale[7], audioCtx.currentTime, 1.0); playSantur(persianScale[9], audioCtx.currentTime + 0.08, 0.9);
       spawn3DPetals(24);
@@ -975,9 +1183,9 @@
         document.querySelectorAll('.tempo-btn').forEach((b) => { b.className = 'tempo-btn px-2 py-1 rounded-lg text-[11px] font-bold text-amber-200 hover:bg-white/10 cursor-pointer'; });
         btn.className = 'tempo-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-rose-600 text-white cursor-pointer';
         const m = btn.dataset.tempo;
-        if (m === 'slow') { stepMs = 215; danceSpeedMult = 0.72; }
-        else if (m === 'fast') { stepMs = 126; danceSpeedMult = 1.45; }
-        else { stepMs = 165; danceSpeedMult = 1.0; }
+        if (m === 'slow') { stepMs = 212; danceSpeedMult = 0.72; }
+        else if (m === 'fast') { stepMs = 124; danceSpeedMult = 1.45; }
+        else { stepMs = 162; danceSpeedMult = 1.0; }
         if (isPlaying) { clearInterval(musicTimer); musicTimer = setInterval(tickMusic, stepMs); }
       });
     });
@@ -991,13 +1199,13 @@
       if (!val) return;
       applySenderName(val);
       try { window.location.hash = encodeURIComponent(val.replace(/\s+/g, '+')); } catch (_) {}
-      spawn3DCoins(18);
+      spawnSantaCoins(18);
       document.getElementById('nameInput').value = '';
       shareModal.classList.add('hidden'); shareModal.classList.remove('flex');
     });
 
     function buildShareText() {
-      return `✨👙💃 O ${currentSender.toUpperCase()} DESEJAS BOAS FESTAS — e um feliz 2027 cheio de muitas e boas danças privadas! Abre aqui: ${window.location.href}`;
+      return `✨👙💃🎅 O ${currentSender.toUpperCase()} DESEJA-LHE BOAS FESTAS — e um feliz 2027 cheio de muitas e boas danças privadas! Abre aqui: ${window.location.href}`;
     }
     document.getElementById('whatsappBtn').addEventListener('click', () => window.open(`https://wa.me/?text=${encodeURIComponent(buildShareText())}`, '_blank', 'noopener,noreferrer'));
     document.getElementById('copyBtn').addEventListener('click', async () => {

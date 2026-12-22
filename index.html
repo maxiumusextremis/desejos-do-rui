@@ -41,6 +41,41 @@
       box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
     }
     .btn-pulse { will-change: transform; animation: gpuPulse 2s ease-in-out infinite; }
+    @keyframes holoSweep {
+      0% { transform: translate3d(-130%, -20%, 0) rotate(22deg); }
+      100% { transform: translate3d(160%, 20%, 0) rotate(22deg); }
+    }
+    @keyframes holoFloat {
+      0%, 100% { transform: perspective(400px) rotateY(-8deg) rotateX(4deg) translateY(0px); }
+      50% { transform: perspective(400px) rotateY(8deg) rotateX(-4deg) translateY(-4px); }
+    }
+    .holo-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 2px solid rgba(253, 224, 71, 0.85);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.5), 0 0 32px rgba(236, 72, 153, 0.35);
+      background: linear-gradient(135deg, rgba(251,191,36,0.25), rgba(236,72,153,0.25), rgba(56,189,248,0.25));
+      will-change: transform;
+      animation: holoFloat 3.6s ease-in-out infinite;
+    }
+    .holo-sheen {
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(
+        115deg,
+        transparent 24%,
+        rgba(255, 64, 160, 0.48) 38%,
+        rgba(255, 255, 255, 0.72) 48%,
+        rgba(56, 232, 255, 0.52) 56%,
+        rgba(253, 224, 71, 0.52) 64%,
+        transparent 76%
+      );
+      mix-blend-mode: color-dodge;
+      pointer-events: none;
+      will-change: transform;
+      animation: holoSweep 2.6s linear infinite;
+    }
     body { touch-action: none; }
   </style>
 </head>
@@ -105,6 +140,16 @@
       <p class="text-[11px] sm:text-sm text-amber-200 font-bold max-w-lg mx-auto mt-1 tracking-wide" style="text-shadow: 0 2px 8px rgba(0,0,0,0.95);">
         ✨ E um feliz 2027 cheio de muitas e boas danças privadas! 👙💃
       </p>
+    </div>
+  </div>
+
+  <!-- HOLOGRAPHIC POKEMON-STYLE SHINY STICKER (Top-Right, never overlaps title/dancer) -->
+  <div id="holoSticker" class="fixed top-[138px] sm:top-20 right-2.5 sm:right-4 z-20 opacity-0 transition-opacity duration-700 pointer-events-auto cursor-pointer" title="Edição Especial Brilhante ✨">
+    <div class="holo-card w-16 h-16 sm:w-24 sm:h-24 p-0.5">
+      <img src="./sticker.png" alt="Sticker Especial" class="w-full h-full object-cover rounded-[13px] block" />
+      <div class="holo-sheen"></div>
+      <span class="absolute top-0.5 left-1 text-[10px] text-yellow-200 drop-shadow">✦</span>
+      <span class="absolute bottom-0.5 right-1 text-[10px] text-pink-200 drop-shadow">✦</span>
     </div>
   </div>
 
@@ -1153,7 +1198,7 @@
       document.getElementById('introBox').style.transform = 'scale(0.9)';
       document.getElementById('curtainLeft').classList.add('curtain-left-open');
       document.getElementById('curtainRight').classList.add('curtain-right-open');
-      ['topStack', 'bottomHud'].forEach((id) => {
+      ['topStack', 'holoSticker', 'bottomHud'].forEach((id) => {
         document.getElementById(id).classList.remove('opacity-0');
         document.getElementById(id).classList.add('opacity-100');
       });
@@ -1161,6 +1206,10 @@
       spawnSantaCoins(24);
       spawn3DPetals(20);
       setTimeout(() => document.getElementById('introOverlay').remove(), 1150);
+    });
+
+    document.getElementById('holoSticker').addEventListener('click', () => {
+      initAudio(); playZill(audioCtx.currentTime, 0.14); spawnSantaCoins(15);
     });
 
     document.getElementById('musicToggle').addEventListener('click', () => isPlaying ? stopMusic() : startMusic());
